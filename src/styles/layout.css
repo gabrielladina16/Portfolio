@@ -114,6 +114,8 @@
 .page-work .work { width: var(--work-shell); }
 .page-work .work-intro { min-height: 0; max-width: 820px; margin: 0 0 72px; text-align: left; }
 .page-work .work-intro h1 { margin: 0 0 26px; font-size: clamp(32px,3.135vw,51px); line-height: 1.08; letter-spacing: -.045em; }
+.page-work .work-intro { max-width: none; }
+.page-work .work-intro h1 { max-width: 19.8em; }
 .page-work .work-lead { margin: 0; color: var(--body-on-light); font-size: clamp(14px,1.1875vw,17px); font-weight: 500; line-height: 1.55; letter-spacing: -.015em; }
 .section-heading { display: grid; grid-template-columns: 1fr 2fr; margin-bottom: 70px; }
 .section-heading h2, .about h2 { margin: 0; font-size: clamp(45px, 5.7vw, 87px); line-height: .98; letter-spacing: -.055em; }

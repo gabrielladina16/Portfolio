@@ -1,4 +1,6 @@
 import { initBocilPreviewMotion } from "./bocilPreviewMotion.js";
+import { initVideoCameraMotion } from "./videoCameraMotion.js";
+import { initVideoSwitch } from "./videoSwitch.js";
 
 let headerScrollController;
 
@@ -6,6 +8,8 @@ export function initInteractions(currentRoute = "home") {
   headerScrollController?.abort();
   headerScrollController = new AbortController();
   initBocilPreviewMotion(headerScrollController.signal);
+  initVideoCameraMotion(headerScrollController.signal);
+  initVideoSwitch(headerScrollController.signal);
   document.querySelectorAll("video[data-playback-rate]").forEach((video) => {
     const rate = Number(video.dataset.playbackRate);
     if (Number.isFinite(rate) && rate > 0) {
@@ -61,7 +65,7 @@ export function initInteractions(currentRoute = "home") {
     });
   };
 
-  const activeRoute = ["bocil", "typelab", "brewtime", "sustainopia", "higher-hopes", "grab"].includes(currentRoute) ? "work" : currentRoute;
+  const activeRoute = ["adapenyu", "bocil", "typelab", "brewtime", "sustainopia", "higher-hopes", "grab"].includes(currentRoute) ? "work" : currentRoute;
   setActiveLink(navLinks.find((link) => link.dataset.route === activeRoute));
 
   navLinks.forEach((link) => link.addEventListener("click", () => {

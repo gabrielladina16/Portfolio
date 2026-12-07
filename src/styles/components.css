@@ -119,7 +119,7 @@
 /* Fine, faint viewport-aligned grain only over device and app previews. */
 .project-app-preview > .project-app-media { display: block; width: 100%; height: auto; border-radius: inherit; }
 .page-work .placeholder-window { position: relative; }
-.page-work :is(.project-app-preview, .placeholder-window, .brewtime-cover-timer, .brewtime-cover-recipe, .grab-cover-card, .high-hopes-home-cover, .project-photo-preview)::after {
+.page-work :is(.project-app-preview, .placeholder-window, .adapenyu-cover-cam, .adapenyu-cover-map, .brewtime-cover-timer, .brewtime-cover-recipe, .grab-cover-card, .high-hopes-home-cover, .project-photo-preview)::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -255,3 +255,6 @@
 .panel-blue .panel-surface { background: #557da4; color: #f1efe9; }
 .panel-rose .panel-surface { background: #c98583; }
 .gallery-hint { position: absolute; z-index: 20; right: 32px; bottom: 26px; margin: 0; color: var(--muted); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+
+/* Status chip on a project cover (e.g. "In progress"): paper-textured grey like the nav's active pill. */
+.project-status { position: absolute; z-index: 4; top: 12px; right: 12px; padding: 8px 13px; border-radius: 999px; background-color: #a3a3a0; background-image: url("../assets/textureee.png"); background-position: center; background-size: 340px auto; background-blend-mode: soft-light; box-shadow: 0 5px 18px rgba(17,17,15,.12); color: var(--ink); font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: -.01em; pointer-events: none; }

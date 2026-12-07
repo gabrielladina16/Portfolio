@@ -6,6 +6,7 @@ import { BocilCaseStudy } from "./components/BocilCaseStudy.js";
 import { GrabCaseStudy } from "./components/GrabCaseStudy.js";
 import { BrewTimeCaseStudy } from "./components/BrewTimeCaseStudy.js";
 import { TypeLabCaseStudy } from "./components/TypeLabCaseStudy.js";
+import { AdaPenyuCaseStudy } from "./components/AdaPenyuCaseStudy.js";
 import { SustainopiaCaseStudy } from "./components/SustainopiaCaseStudy.js";
 import { About } from "./components/About.js";
 import { initInteractions } from "./utils/interactions.js";
@@ -17,13 +18,14 @@ const pages = {
   grab: () => GrabCaseStudy(),
   "higher-hopes": () => HighHopesCaseStudy(),
   typelab: () => TypeLabCaseStudy(),
+  adapenyu: () => AdaPenyuCaseStudy(),
   brewtime: () => BrewTimeCaseStudy(),
   sustainopia: () => SustainopiaCaseStudy(),
   about: () => About(),
 };
 
 function getRoute() {
-  return ({ "#/work/higher-hopes": "higher-hopes", "#/work/high-hopes": "higher-hopes", "#/work/bocil": "bocil", "#/work/grab": "grab", "#/work/typelab": "typelab", "#/work/brewtime": "brewtime", "#/work/sustainopia": "sustainopia", "#/about": "about" })[location.hash] || "work";
+  return ({ "#/work/higher-hopes": "higher-hopes", "#/work/high-hopes": "higher-hopes", "#/work/bocil": "bocil", "#/work/grab": "grab", "#/work/typelab": "typelab", "#/work/adapenyu": "adapenyu", "#/work/brewtime": "brewtime", "#/work/sustainopia": "sustainopia", "#/about": "about" })[location.hash] || "work";
 }
 
 function renderPage() {

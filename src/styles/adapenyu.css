@@ -1,0 +1,171 @@
+/* AdaPenyu inherits the Bocil/TypeLab case study system; only deltas live here. */
+.page-adapenyu { background: var(--paper); }
+.adapenyu-case.bocil-case .adapenyu-hero-media::before { background: #173b52; }
+/* Hero: macOS dashboard with the iPhone in front, both cropped by the band's bottom edge. */
+.adapenyu-hero-devices { position: absolute; z-index: 1; inset: 0; margin-inline: auto; height: 100%; max-width: 100%; aspect-ratio: 2.7; }
+.adapenyu-hero-devices img { position: absolute; display: block; height: auto; max-width: none; }
+.adapenyu-hero-mac { top: 7%; left: 29.5%; width: 61%; }
+.adapenyu-hero-phone { z-index: 1; top: 20%; left: 19%; width: 15.5%; filter: drop-shadow(0 18px 30px rgba(0,0,0,.28)); }
+@media (max-width: 680px) {
+  .adapenyu-hero-devices { aspect-ratio: auto; width: 100%; }
+  .adapenyu-hero-mac { top: 9%; left: 22%; width: 88%; }
+  .adapenyu-hero-phone { top: 17%; left: 6%; width: 27%; }
+}
+
+/* Sub-heading between the section title and its description. */
+.adapenyu-case .adapenyu-subhead { margin: 28px 0 0; font: 600 clamp(16px,1.25vw,20px)/1.3 var(--heading); color: var(--body-on-dark); }
+.adapenyu-case .bocil-insights-grid > div > .adapenyu-subhead + p { margin-top: 28px; }
+.adapenyu-case .bocil-dark.bocil-insights h2 span { color: var(--body-on-dark); }
+
+/* Light variant of the insights section. */
+.adapenyu-case .adapenyu-insights--light { background: var(--paper); color: #111; }
+.adapenyu-case .adapenyu-insights--light h2 span,
+.adapenyu-case .adapenyu-insights--light .adapenyu-subhead,
+.adapenyu-case .adapenyu-insights--light .bocil-insights-grid > div > p,
+.adapenyu-case .adapenyu-insights--light .bocil-insight-list p { color: var(--body-on-light); }
+
+
+/* Section 4: Defining the product + workflow diagram. */
+.adapenyu-defining { padding: clamp(120px,14vh,180px) 0; }
+.adapenyu-defining .bocil-section-intro h2 span { color: var(--body-on-dark); }
+.adapenyu-defining .bocil-section-intro > div { color: var(--body-on-dark); }
+.adapenyu-defining .bocil-section-intro .adapenyu-subhead { margin: 0 0 24px; color: #c9c9c9; }
+.adapenyu-flow { margin: clamp(80px,10vh,130px) 0 0; color: #f3f2ee; }
+.adapenyu-flow-scroll { overflow-x: auto; scrollbar-width: none; }
+.adapenyu-flow-scroll::-webkit-scrollbar { display: none; }
+.adapenyu-flow svg { display: block; width: 100%; min-width: 860px; height: auto; overflow: visible; font-family: var(--sans); }
+
+.adapenyu-flow .ap-stroke { fill: none; stroke: #f3f2ee; stroke-width: 1.3; }
+.adapenyu-flow .ap-stroke-echo { fill: none; stroke: #f3f2ee; stroke-width: 1; opacity: .75; stroke-dasharray: 140 4 60 2 90 6 40 3; filter: url(#ap-rough); }
+.adapenyu-flow .is-emphasis .ap-stroke { fill: rgba(243,242,238,.08); stroke-width: 1.8; }
+.adapenyu-flow .is-dashed .ap-stroke { stroke-dasharray: 5 5; opacity: .8; }
+.adapenyu-flow .is-dashed .ap-stroke-echo { display: none; }
+
+.adapenyu-flow .ap-node-text { fill: #bdbdbd; font-size: 15px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+.adapenyu-flow .ap-node-text.is-title { fill: #e6e6e4; }
+.adapenyu-flow .is-emphasis .ap-node-text.is-title { fill: #fff; font-weight: 700; }
+.adapenyu-flow .is-emphasis .ap-node-text:not(.is-title) { font-size: 13px; }
+
+.adapenyu-flow .ap-lane-title { fill: #f3f2ee; font: 600 17px var(--heading); }
+.adapenyu-flow .ap-lane-sub,
+.adapenyu-flow .ap-caption { fill: var(--body-on-dark); font-size: 13px; font-weight: 500; }
+.adapenyu-flow .ap-divider { fill: none; stroke: #f3f2ee; stroke-width: 1; stroke-dasharray: 4 6; opacity: .35; }
+.adapenyu-flow .ap-arrows { filter: url(#ap-rough); }
+.adapenyu-flow .ap-arrow { fill: none; stroke: #f3f2ee; stroke-width: 1.2; opacity: .85; }
+.adapenyu-flow .ap-arrow.is-dashed { stroke-dasharray: 5 5; }
+
+/* Feature sections reuse BrewTime's copy + framed-phone panel layout. */
+.adapenyu-feature .brewtime-timer-panel { background: #1c3654; }
+.adapenyu-feature .brewtime-timer-panel { position: relative; overflow: hidden; }
+
+/* Zoomable phone stage + bouncy tap markers (driven by utils/videoCameraMotion.js). */
+.adapenyu-feature .brewtime-timer-panel { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); }
+.video-stage { position: relative; height: 100%; min-height: 0; width: auto; max-width: 100%; aspect-ratio: 1440 / 2698; justify-self: center; transform-origin: 50% 50%; will-change: transform; }
+.video-stage video { width: 100%; height: 100%; }
+.video-tap { position: absolute; z-index: 2; left: var(--x); top: var(--y); width: var(--w, 12%); aspect-ratio: var(--ar, 1); translate: -50% -50%; border-radius: 999px; pointer-events: none; opacity: 0; }
+.video-tap::before,
+.video-tap::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.video-tap::before { background: rgba(255,255,255,.32); border: 2px solid #fff; box-shadow: 0 0 0 1.5px rgba(16,40,64,.35), 0 0 0 8px rgba(255,255,255,.16), 0 8px 22px rgba(0,0,0,.25); transform: scale(var(--tap-scale, 1)); }
+.video-tap::after { border: 2px solid #fff; transform: scale(var(--ripple-scale, 1)); opacity: var(--ripple-opacity, 0); }
+
+
+/* Overview: shipped status, outcome links, press. */
+.adapenyu-title-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 26px; }
+.adapenyu-title-row h1 { margin-bottom: 0 !important; }
+.adapenyu-status { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1.5px solid rgba(17,17,15,.14); border-radius: 999px; background: transparent; color: #747470; font: 600 13px/1 var(--sans); letter-spacing: .05em; text-transform: uppercase; text-decoration: none; transition: color .2s, border-color .2s; }
+.adapenyu-status:hover { color: #111; border-color: rgba(17,17,15,.35); }
+.adapenyu-case :is(.adapenyu-status, .adapenyu-links) svg { width: 14px; height: 14px; flex: none; }
+
+.adapenyu-links { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(17,17,15,.12); }
+.adapenyu-links li { border-bottom: 1px solid rgba(17,17,15,.12); }
+.adapenyu-links a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 0; color: var(--body-on-light); text-decoration: none; font-size: 15px; font-weight: 500; line-height: 1.55; transition: color .2s; }
+.adapenyu-links a:hover { color: #111; }
+@media (min-width: 1248px) { .adapenyu-links a { font-size: clamp(16px,1.121vw,17px); } }
+.adapenyu-links a svg { transition: transform .2s; }
+.adapenyu-links a:hover svg { transform: translate(2px,-2px); }
+
+.adapenyu-case .bocil-context > p { width: 100%; max-width: none; }
+
+/* Feature #2: same copy-left / panel-right layout as Feature #1, on dark.
+   A segmented toggle swaps the phone video (utils/videoSwitch.js). */
+.adapenyu-feature--dark .brewtime-guided-copy h2 { color: #f3f2ee; }
+.adapenyu-feature--dark .brewtime-guided-copy h2 span,
+.adapenyu-feature--dark .brewtime-guided-copy p { color: var(--body-on-dark); }
+.adapenyu-feature--dark .brewtime-timer-panel { background: #363634; }
+.adapenyu-feature--dark .brewtime-timer-panel::before { mix-blend-mode: soft-light; opacity: .9; }
+.adapenyu-switch-panel { --panel-h: clamp(480px, 40vw, 680px); --panel-pad: 32px; grid-template-columns: max-content minmax(0, 1fr) !important; gap: clamp(32px, 4vw, 64px); place-items: stretch; padding: var(--panel-pad) clamp(32px, 4vw, 64px); }
+.adapenyu-switch-stage { position: relative; z-index: 1; height: calc(var(--panel-h) - 2 * var(--panel-pad)); width: calc((var(--panel-h) - 2 * var(--panel-pad)) * 1440 / 2698); align-self: center; }
+.adapenyu-switch-copy { position: relative; z-index: 1; align-self: start; padding-top: 16px; }
+.adapenyu-switch-copy ul { margin: 36px 0 0; padding-left: 1.2em; color: #c9c9c5; font-size: var(--description-size); font-weight: 500; line-height: var(--description-leading); }
+.adapenyu-switch-copy ul[hidden] { display: none; }
+.adapenyu-switch-copy li + li { margin-top: 6px; }
+.adapenyu-switch-stage video { display: block; width: 100%; height: 100%; }
+.adapenyu-switch-stage video[hidden] { display: none; }
+
+/* Toggle: frosted, textured pill like the navbar's active link. */
+.adapenyu-toggle { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid rgba(255,255,255,.1); border-radius: 999px; background: rgba(255,255,255,.06); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); }
+.adapenyu-toggle button { padding: 9px 16px; border: 0; border-radius: 999px; background: transparent; color: #a3a39f; font: 600 13px/1 var(--sans); cursor: pointer; transition: background .3s, color .3s, box-shadow .3s; }
+.adapenyu-toggle button:hover { color: #fff; }
+.adapenyu-toggle button[aria-selected="true"] {
+  background-color: #111;
+  background-image: url("../assets/textureee.png");
+  background-position: center;
+  background-size: 340px auto;
+  background-blend-mode: soft-light;
+  color: #fff;
+  box-shadow: 0 5px 18px rgba(0,0,0,.25);
+}
+.adapenyu-toggle button:focus-visible { outline: 2px solid #f3f2ee; outline-offset: 2px; }
+@media (max-width: 900px) { .adapenyu-switch-panel { --panel-h: 460px; --panel-pad: 28px; } }
+@media (max-width: 680px) {
+  .adapenyu-switch-panel { height: auto !important; grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto auto !important; padding: 24px; }
+  .adapenyu-switch-copy { order: -1; padding-top: 0; }
+  .adapenyu-switch-stage { --panel-h: 480px; justify-self: center; }
+}
+.bocil-case > .adapenyu-feature--dark { min-height: 0; }
+
+/* Feature #3: Maps — filter sheet (left), map + detail sheet (right), sheets rise from the panel bottom. */
+.adapenyu-maps .adapenyu-maps-media { --media-columns: minmax(0,1fr) minmax(0,1.88fr); }
+.adapenyu-maps .adapenyu-maps-media figure { background: #d1d1d1; }
+.adapenyu-maps .adapenyu-maps-media .adapenyu-maps-main { background: #1c3654; }
+.adapenyu-maps-media img { position: absolute; z-index: 1; display: block; height: auto; max-width: none; }
+.adapenyu-maps-side .adapenyu-maps-filter { top: 11%; left: 50%; width: 52%; translate: -50% 0; }
+.adapenyu-maps-map { top: 4%; left: 21%; height: 92% !important; width: auto !important; border-radius: clamp(14px, 1.7vw, 28px); }
+.adapenyu-maps-main .adapenyu-maps-detail { top: 28%; left: 54%; width: 27%; }
+@media (max-width: 680px) {
+  .adapenyu-maps .adapenyu-maps-media figure { min-height: 0; height: auto; padding: 0; }
+  .adapenyu-maps-side { aspect-ratio: 1 / 1; }
+  .adapenyu-maps-main { aspect-ratio: 1 / 1; }
+  .adapenyu-maps-map { left: 14%; }
+  .adapenyu-maps-main .adapenyu-maps-detail { left: 52%; width: 36%; }
+}
+
+/* Closing "Coming soon": a quiet macOS window skeleton until the dashboard is documented. */
+.adapenyu-soon { padding-bottom: clamp(80px, 9vw, 140px) !important; }
+.adapenyu-soon .bocil-feature-intro h2 span { color: var(--body-on-dark); }
+.adapenyu-soon-panel { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; width: min(100%, 1040px); aspect-ratio: 16 / 9; margin: clamp(48px, 4vw, 80px) auto 0; background: #2e2e2c; }
+.adapenyu-soon-panel::before { content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none; background: url("../assets/textureee.png") center / 2600px auto repeat fixed; opacity: .5; mix-blend-mode: soft-light; }
+.adapenyu-soon-window { position: relative; z-index: 1; width: 62%; margin-bottom: 7%; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid rgba(255,255,255,.08); border-radius: 12px; background: rgba(255,255,255,.035); }
+.adapenyu-soon-bar { display: flex; gap: 7px; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,.06); }
+.adapenyu-soon-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.14); }
+.adapenyu-soon-body { display: grid; grid-template-columns: 24% 1fr; height: calc(100% - 35px); }
+.adapenyu-soon-side { display: grid; align-content: start; gap: 12px; padding: 18px 16px; border-right: 1px solid rgba(255,255,255,.06); }
+.adapenyu-soon-main { display: grid; grid-template-rows: 18px 1fr 1fr; gap: 14px; padding: 18px; }
+.adapenyu-soon-window b { display: block; min-height: 10px; border-radius: 6px; background: linear-gradient(100deg, rgba(255,255,255,.05) 20%, rgba(255,255,255,.11) 45%, rgba(255,255,255,.05) 70%) 0 0 / 240% 100%; animation: media-skeleton-shimmer 2.4s ease-in-out infinite; }
+.adapenyu-soon-side b:nth-child(even) { width: 70%; }
+.adapenyu-soon-main b:first-child { width: 38%; }
+.adapenyu-soon-chip { position: absolute; z-index: 2; left: 50%; bottom: 5%; translate: -50% 0; padding: 9px 16px; border: 1px solid rgba(255,255,255,.1); border-radius: 999px; background: rgba(255,255,255,.06); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); color: #a3a39f; font: 600 13px/1 var(--sans); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .adapenyu-soon-window b { animation: none; } }
+@media (max-width: 680px) { .adapenyu-soon-panel { aspect-ratio: 4 / 3; } .adapenyu-soon-window { width: 86%; } }
+
+/* Work-page cover: camera screen (lower, runs off the bottom) + map (higher, runs off the top). */
+.adapenyu-cover { position: absolute; z-index: 1; inset: 0; transition: transform .55s cubic-bezier(.2,.75,.25,1); }
+.project-card:hover .adapenyu-cover,
+.project-card:focus-within .adapenyu-cover { transform: scale(1.035); }
+@media (prefers-reduced-motion: reduce) { .adapenyu-cover { transition: none; } }
+.adapenyu-cover > div { position: absolute; overflow: hidden; }
+.adapenyu-cover img { display: block; width: 100%; height: auto; }
+.adapenyu-cover-cam { left: 10.5%; top: -8%; width: 37%; aspect-ratio: 576 / 1220; }
+.adapenyu-cover-map { left: 52.5%; top: -47%; width: 37%; aspect-ratio: 624 / 1352; border-radius: 0 0 clamp(10px, 1.6vw, 22px) clamp(10px, 1.6vw, 22px); }
+.adapenyu-title-row .adapenyu-wip { color: var(--body-on-light); font: 500 clamp(23px, 2.375vw, 37px)/1.35 var(--heading); letter-spacing: -.025em; }
+@media (max-width: 680px) { .adapenyu-title-row .adapenyu-wip { font-size: 22px; } }

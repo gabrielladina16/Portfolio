@@ -1,4 +1,19 @@
 {
+  "adapenyu-match.mp4": {
+    "width": 1440,
+    "height": 2698,
+    "poster": "posters/adapenyu-match.jpg"
+  },
+  "adapenyu-photograph.mp4": {
+    "width": 1440,
+    "height": 2698,
+    "poster": "posters/adapenyu-photograph.jpg"
+  },
+  "adapenyu-sighting.mp4": {
+    "width": 1440,
+    "height": 2698,
+    "poster": "posters/adapenyu-sighting.jpg"
+  },
   "bocil-calendar.mp4": {
     "width": 2218,
     "height": 1392,
@@ -48,6 +63,38 @@
     "width": 1920,
     "height": 1392,
     "poster": "posters/typelab-system-clean.jpg"
+  },
+  "about-gabriella.jpeg": {
+    "width": 1078,
+    "height": 1438
+  },
+  "adapenyu-cover-cam.webp": {
+    "width": 576,
+    "height": 1220
+  },
+  "adapenyu-cover-map.webp": {
+    "width": 624,
+    "height": 1352
+  },
+  "adapenyu-detail.png": {
+    "width": 806,
+    "height": 1392
+  },
+  "adapenyu-filter.png": {
+    "width": 590,
+    "height": 1197
+  },
+  "adapenyu-hero-mac.webp": {
+    "width": 2400,
+    "height": 1546
+  },
+  "adapenyu-hero-phone.webp": {
+    "width": 760,
+    "height": 1607
+  },
+  "adapenyu-map.png": {
+    "width": 624,
+    "height": 1352
   },
   "bocil-beach-night.jpg": {
     "width": 2400,
@@ -421,6 +468,18 @@
     "width": 1200,
     "height": 2400
   },
+  "posters/adapenyu-match.jpg": {
+    "width": 720,
+    "height": 1349
+  },
+  "posters/adapenyu-photograph.jpg": {
+    "width": 1280,
+    "height": 2398
+  },
+  "posters/adapenyu-sighting.jpg": {
+    "width": 720,
+    "height": 1349
+  },
   "posters/bocil-calendar.jpg": {
     "width": 1280,
     "height": 804
@@ -460,6 +519,34 @@
   "posters/typelab-system-clean.jpg": {
     "width": 1280,
     "height": 928
+  },
+  "previews/brewtime-final-wallpaper.webp": {
+    "width": 1280,
+    "height": 1280
+  },
+  "previews/brewtime-recipe-bottom-reference.webp": {
+    "width": 640,
+    "height": 976
+  },
+  "previews/grab-card-1.webp": {
+    "width": 1280,
+    "height": 808
+  },
+  "previews/grab-card-2.webp": {
+    "width": 1280,
+    "height": 808
+  },
+  "previews/high-hopes-homepage-left.webp": {
+    "width": 1280,
+    "height": 900
+  },
+  "previews/high-hopes-homepage-right.webp": {
+    "width": 1280,
+    "height": 900
+  },
+  "previews/sustainopia-cover.webp": {
+    "width": 1280,
+    "height": 719
   },
   "sustainopia-birdeye.png": {
     "width": 2708,
@@ -612,33 +699,5 @@
   "typelab-system-preview.png": {
     "width": 2752,
     "height": 2064
-  },
-  "previews/high-hopes-homepage-left.webp": {
-    "width": 1280,
-    "height": 900
-  },
-  "previews/high-hopes-homepage-right.webp": {
-    "width": 1280,
-    "height": 900
-  },
-  "previews/sustainopia-cover.webp": {
-    "width": 1280,
-    "height": 719
-  },
-  "previews/grab-card-1.webp": {
-    "width": 1280,
-    "height": 808
-  },
-  "previews/grab-card-2.webp": {
-    "width": 1280,
-    "height": 808
-  },
-  "previews/brewtime-recipe-bottom-reference.webp": {
-    "width": 640,
-    "height": 976
-  },
-  "previews/brewtime-final-wallpaper.webp": {
-    "width": 1280,
-    "height": 1280
   }
 }
