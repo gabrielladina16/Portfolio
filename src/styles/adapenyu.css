@@ -96,24 +96,34 @@
 .adapenyu-switch-panel { --panel-h: clamp(480px, 40vw, 680px); --panel-pad: 32px; grid-template-columns: max-content minmax(0, 1fr) !important; gap: clamp(32px, 4vw, 64px); place-items: stretch; padding: var(--panel-pad) clamp(32px, 4vw, 64px); }
 .adapenyu-switch-stage { position: relative; z-index: 1; height: calc(var(--panel-h) - 2 * var(--panel-pad)); width: calc((var(--panel-h) - 2 * var(--panel-pad)) * 1440 / 2698); align-self: center; }
 .adapenyu-switch-copy { position: relative; z-index: 1; align-self: start; padding-top: 16px; }
-.adapenyu-switch-copy ul { margin: 36px 0 0; padding-left: 1.2em; color: #c9c9c5; font-size: var(--description-size); font-weight: 500; line-height: var(--description-leading); }
+.adapenyu-switch-copy ul { margin: 36px 0 0; padding-left: 1.2em; color: #f3f2ee; font-size: var(--description-size); font-weight: 500; line-height: var(--description-leading); }
 .adapenyu-switch-copy ul[hidden] { display: none; }
 .adapenyu-switch-copy li + li { margin-top: 6px; }
 .adapenyu-switch-stage video { display: block; width: 100%; height: 100%; }
 .adapenyu-switch-stage video[hidden] { display: none; }
 
-/* Toggle: frosted, textured pill like the navbar's active link. */
-.adapenyu-toggle { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid rgba(255,255,255,.1); border-radius: 999px; background: rgba(255,255,255,.06); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); }
-.adapenyu-toggle button { padding: 9px 16px; border: 0; border-radius: 999px; background: transparent; color: #a3a39f; font: 600 13px/1 var(--sans); cursor: pointer; transition: background .3s, color .3s, box-shadow .3s; }
-.adapenyu-toggle button:hover { color: #fff; }
-.adapenyu-toggle button[aria-selected="true"] {
-  background-color: #111;
+/* Toggle: a segmented control in the nav bar's paper language. The track is a faint paper-textured
+   pill; the active segment is the nav's translucent textured pill (see .main-nav a.is-active). */
+.adapenyu-toggle {
+  display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px;
+  background-color: rgba(145,145,142,.2);
   background-image: url("../assets/textureee.png");
   background-position: center;
   background-size: 340px auto;
   background-blend-mode: soft-light;
-  color: #fff;
-  box-shadow: 0 5px 18px rgba(0,0,0,.25);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+}
+.adapenyu-toggle button { padding: 12px 21px; border: 0; border-radius: 999px; background: transparent; color: #8a8a86; font: 600 14px/1 var(--sans); cursor: pointer; transition: background .3s, color .3s, box-shadow .3s; }
+.adapenyu-toggle button:hover { color: #f3f2ee; }
+.adapenyu-toggle button[aria-selected="true"] {
+  background-color: rgba(160,160,157,.45);
+  background-image: url("../assets/textureee.png");
+  background-position: center;
+  background-size: 340px auto;
+  background-blend-mode: soft-light;
+  color: #f3f2ee;
+  box-shadow: 0 5px 18px rgba(0,0,0,.18);
+  backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
 }
 .adapenyu-toggle button:focus-visible { outline: 2px solid #f3f2ee; outline-offset: 2px; }
 @media (max-width: 900px) { .adapenyu-switch-panel { --panel-h: 460px; --panel-pad: 28px; } }
@@ -125,19 +135,21 @@
 .bocil-case > .adapenyu-feature--dark { min-height: 0; }
 
 /* Feature #3: Maps — filter sheet (left), map + detail sheet (right), sheets rise from the panel bottom. */
+/* Let the intro use the full column so it sets in two lines instead of leaving "turtle." alone. */
+.adapenyu-maps .bocil-feature-intro > p { max-width: none; text-wrap: balance; }
 .adapenyu-maps .adapenyu-maps-media { --media-columns: minmax(0,1fr) minmax(0,1.88fr); }
 .adapenyu-maps .adapenyu-maps-media figure { background: #d1d1d1; }
 .adapenyu-maps .adapenyu-maps-media .adapenyu-maps-main { background: #1c3654; }
-.adapenyu-maps-media img { position: absolute; z-index: 1; display: block; height: auto; max-width: none; }
-.adapenyu-maps-side .adapenyu-maps-filter { top: 11%; left: 50%; width: 52%; translate: -50% 0; }
-.adapenyu-maps-map { top: 4%; left: 21%; height: 92% !important; width: auto !important; border-radius: clamp(14px, 1.7vw, 28px); }
-.adapenyu-maps-main .adapenyu-maps-detail { top: 28%; left: 54%; width: 27%; }
+/* One scale for all three: the map phone is 88% of the panel height, and the detail sheet is as wide as
+   that phone (map 624×1352 → width 40.6% of panel height), rising flush from the panel's bottom edge. */
+/* Filter sheet is scaled up so its content (through "Resting") fills the panel; the empty bottom is cropped. */
+.adapenyu-maps-side .adapenyu-maps-filter { position: absolute; z-index: 1; left: 50%; top: 9%; translate: -50% 0; display: block; height: 118%; width: auto; max-width: none; }
+.adapenyu-maps-group { position: absolute; z-index: 1; inset: 0; display: flex; align-items: center; justify-content: center; gap: clamp(28px, 6%, 88px); }
+.adapenyu-maps-group .adapenyu-maps-map { height: 88%; }
+.adapenyu-maps-group .adapenyu-maps-detail { align-self: flex-end; display: block; height: 70.1%; width: auto; max-width: none; }
 @media (max-width: 680px) {
   .adapenyu-maps .adapenyu-maps-media figure { min-height: 0; height: auto; padding: 0; }
-  .adapenyu-maps-side { aspect-ratio: 1 / 1; }
-  .adapenyu-maps-main { aspect-ratio: 1 / 1; }
-  .adapenyu-maps-map { left: 14%; }
-  .adapenyu-maps-main .adapenyu-maps-detail { left: 52%; width: 36%; }
+  .adapenyu-maps-side, .adapenyu-maps-main { aspect-ratio: 1 / 1; }
 }
 
 /* Closing "Coming soon": a quiet macOS window skeleton until the dashboard is documented. */
@@ -169,3 +181,79 @@
 .adapenyu-cover-map { left: 52.5%; top: -47%; width: 37%; aspect-ratio: 624 / 1352; border-radius: 0 0 clamp(10px, 1.6vw, 22px) clamp(10px, 1.6vw, 22px); }
 .adapenyu-title-row .adapenyu-wip { color: var(--body-on-light); font: 500 clamp(23px, 2.375vw, 37px)/1.35 var(--heading); letter-spacing: -.025em; }
 @media (max-width: 680px) { .adapenyu-title-row .adapenyu-wip { font-size: 22px; } }
+
+/* Testing & Iteration: before/after pairs on dark. Screens are rounded screenshots (no device frame)
+   with one shared CSS island, so every screen reads the same regardless of what was baked in. */
+.adapenyu-iterations { padding: clamp(120px,14vh,180px) 0; }
+.adapenyu-iterations .bocil-section-intro h2 span { color: var(--body-on-dark); }
+.adapenyu-iterations .bocil-section-intro > div { color: var(--body-on-dark); font-size: var(--description-size); line-height: var(--description-leading); }
+.ap-iter-list { display: grid; gap: clamp(96px, 10vw, 150px); margin-top: clamp(80px, 10vh, 130px); }
+.ap-iter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.5vw, 32px); align-items: start; }
+.ap-iter-card { margin: 0; }
+
+.ap-iter-stage { position: relative; isolation: isolate; container-type: inline-size; overflow: hidden; aspect-ratio: 7 / 5; background: #2e2e2c; border-bottom: 6px solid var(--iter-tone); }
+.ap-iter-stage::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: url("../assets/textureee.png") center / 2600px auto repeat fixed; opacity: .5; mix-blend-mode: soft-light; }
+.is-before { --iter-tone: #a8282b; }
+.is-after { --iter-tone: #2c6243; }
+
+.ap-iter-screens { position: absolute; inset: 0; margin: auto 0; display: flex; align-items: center; justify-content: center; gap: 2.6cqw; height: 87%; }
+/* Annotations hang off the screen's right edge, so reserve their width on the right to center the whole group. */
+.has-notes .ap-iter-screens { padding-right: var(--notes-w, 32cqw); }
+.is-crop .ap-iter-screens { height: 100%; }
+
+.ap-screen { position: relative; height: 100%; flex: none; }
+.ap-screen > img:first-child { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 13% / 6%; }
+.ap-screen::after { content: ""; position: absolute; z-index: 4; top: 0; left: 50%; width: 30.5%; aspect-ratio: 3.35; margin-top: 2.4%; translate: -50% 0; border-radius: 999px; background: #000; pointer-events: none; }
+.ap-screen--crop::after { content: none; }
+.ap-screen--clip { overflow: hidden; border-radius: 13% / 6%; }
+.ap-screen--crop > img:first-child { border-radius: 0; }
+
+/* Annotation: dashed bracket from the screen edge, label to its right. */
+.ap-note { --arm: 3.4cqw; position: absolute; z-index: 5; left: 0; right: 0; top: var(--top); height: calc(var(--bottom) - var(--top)); pointer-events: none; }
+.ap-note::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(100% + .8cqw); width: var(--arm); border: 1.5px dashed rgba(243,242,238,.85); border-left: 0; border-radius: 0 6px 6px 0; }
+.ap-note::after { content: ""; position: absolute; top: 0; left: calc(100% - var(--reach, 0%)); width: calc(var(--reach, 0%) + .8cqw); border-top: 1.5px dashed rgba(243,242,238,.85); }
+.ap-note > span { position: absolute; top: 50%; left: calc(100% + .8cqw + var(--arm) + 3cqw); translate: 0 -50%; width: max-content; max-width: 30cqw; color: #a9a9a5; font: 500 clamp(11px, 2.8cqw, 15px)/1.38 var(--sans); }
+.ap-note b { display: block; color: #f3f2ee; font-weight: 600; }
+
+.ap-iter-card figcaption { padding-top: clamp(20px, 2.2vw, 30px); }
+.ap-iter-card h3 { margin: 0 0 6px; color: var(--iter-tone); font: 700 var(--description-size)/var(--description-leading) var(--sans); }
+.is-before h3 { color: #c2383a; }
+.is-after h3 { color: #3f8a5d; }
+.ap-iter-card p { margin: 0; max-width: 44ch; color: #bdbdb9; font-size: var(--description-size); line-height: var(--description-leading); }
+
+/* Body condition: tap a spot, the detailed sheet rises, holds, and drops again, on loop. */
+.ap-screen > .ap-sheet { position: absolute; z-index: 3; left: 0; bottom: 0; width: 100%; height: auto; transform: translateY(102%); animation: ap-sheet 4s cubic-bezier(.32,.72,0,1) infinite; }
+.ap-screen > .ap-sheet[data-media-state="loading"] { visibility: hidden; }
+.ap-sheet-scrim { position: absolute; z-index: 2; inset: 0; border-radius: 13% / 6%; background: #000; opacity: 0; animation: ap-scrim 4s ease infinite; }
+.ap-sheet-tap { position: absolute; z-index: 2; left: 57.8%; top: 35.9%; width: 11%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: rgba(255,255,255,.35); border: 2px solid #fff; box-shadow: 0 0 0 1.5px rgba(16,40,64,.35), 0 6px 16px rgba(0,0,0,.25); opacity: 0; animation: ap-tap 4s ease infinite; }
+@keyframes ap-sheet {
+  0%, 20% { transform: translateY(102%); }
+  32%, 70% { transform: translateY(0); }
+  82%, 100% { transform: translateY(102%); }
+}
+@keyframes ap-scrim {
+  0%, 20% { opacity: 0; }
+  30%, 70% { opacity: .3; }
+  80%, 100% { opacity: 0; }
+}
+@keyframes ap-tap {
+  0%, 6% { opacity: 0; transform: scale(.6); }
+  11% { opacity: 1; transform: scale(1); }
+  16% { opacity: 1; transform: scale(.82); }
+  24%, 100% { opacity: 0; transform: scale(1.25); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap-screen > .ap-sheet { animation: none; transform: none; }
+  .ap-sheet-scrim { animation: none; opacity: .3; }
+  .ap-sheet-tap { display: none; }
+}
+
+@media (max-width: 760px) {
+  .ap-iter { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .has-notes .ap-iter-screens:has(.ap-screen + .ap-screen) { height: 76%; }
+}
+
+/* Desk research is dark, and `.bocil-case > .bocil-dark` caps it at one screen tall; keep it the same
+   height as the light Field research section that follows. */
+.adapenyu-case > .bocil-dark.bocil-insights { min-height: calc(100svh + 192px); }
+@media (max-width: 680px) { .adapenyu-case > .bocil-dark.bocil-insights { min-height: calc(100svh + 96px); } }

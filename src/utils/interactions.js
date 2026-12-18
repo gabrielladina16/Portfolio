@@ -75,6 +75,101 @@ export function initInteractions(currentRoute = "home") {
     menuButton.querySelector(".menu-glyph").textContent = "+";
   }));
 
+  const questGrid = document.querySelector("[data-quest-grid]");
+  const questFilterButtons = [...document.querySelectorAll("[data-quest-filter]")];
+  if (questGrid && questFilterButtons.length) {
+    const questCards = [...questGrid.querySelectorAll("[data-quest-card]")];
+    // Positioned masonry, computed here rather than via CSS column-count: Safari
+    // miscalculates column breaks whenever children are hidden/shown (exactly what
+    // the filters do), leaving ghost boxes and orphaned hover overlays.
+    const layoutQuestGrid = () => {
+      const gap = 16;
+      const columns = window.innerWidth <= 680 ? 1 : window.innerWidth <= 1050 ? 2 : 4;
+      const columnWidth = (questGrid.clientWidth - gap * (columns - 1)) / columns;
+      const columnHeights = new Array(columns).fill(0);
+      questCards.forEach((card) => {
+        if (card.hidden) return;
+        card.style.setProperty("--quest-w", `${columnWidth}px`);
+        const columnIndex = columnHeights.indexOf(Math.min(...columnHeights));
+        const y = columnHeights[columnIndex];
+        card.style.setProperty("--quest-x", `${columnIndex * (columnWidth + gap)}px`);
+        card.style.setProperty("--quest-y", `${y}px`);
+        columnHeights[columnIndex] = y + card.getBoundingClientRect().height + gap;
+      });
+      questGrid.style.height = `${Math.max(0, ...columnHeights) - gap}px`;
+      questGrid.classList.add("is-laid-out");
+    };
+    const applyQuestFilter = (category) => {
+      questGrid.dataset.activeFilter = category;
+      questCards.forEach((card) => { card.hidden = category !== "all" && card.dataset.category !== category; });
+      questFilterButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.questFilter === category));
+      layoutQuestGrid();
+    };
+    questFilterButtons.forEach((button) => button.addEventListener("click", () => applyQuestFilter(button.dataset.questFilter)));
+    layoutQuestGrid();
+    let questResizeFrame;
+    window.addEventListener("resize", () => {
+      cancelAnimationFrame(questResizeFrame);
+      questResizeFrame = requestAnimationFrame(layoutQuestGrid);
+    }, { passive: true, signal: headerScrollController.signal });
+
+    const questLightbox = document.querySelector(".quest-lightbox");
+    if (questLightbox) {
+      const lightboxAspect = { tall: "3 / 4", medium: "1 / 1", short: "4 / 3" };
+      const lightboxMedia = questLightbox.querySelector("[data-quest-lightbox-media]");
+      const lightboxTag = questLightbox.querySelector("[data-quest-lightbox-tag]");
+      const lightboxCount = questLightbox.querySelector("[data-quest-lightbox-count]");
+      const lightboxTitle = questLightbox.querySelector("[data-quest-lightbox-title]");
+      const lightboxDesc = questLightbox.querySelector("[data-quest-lightbox-desc]");
+      const lightboxPrev = questLightbox.querySelector(".quest-lightbox-prev");
+      const lightboxNext = questLightbox.querySelector(".quest-lightbox-next");
+      let activeIndex = 0;
+
+      const visibleQuestCards = () => questCards.filter((card) => !card.hidden);
+
+      const showQuestAt = (index) => {
+        const cards = visibleQuestCards();
+        if (!cards.length) return;
+        activeIndex = (index + cards.length) % cards.length;
+        const card = cards[activeIndex];
+        const size = [...card.classList].find((name) => name.startsWith("quest-card--"))?.replace("quest-card--", "");
+        lightboxMedia.style.setProperty("--lightbox-ar", lightboxAspect[size] ?? "1 / 1");
+        lightboxTag.textContent = card.dataset.category;
+        lightboxTitle.textContent = card.dataset.title;
+        lightboxDesc.hidden = !card.dataset.description;
+        lightboxDesc.textContent = card.dataset.description ?? "";
+        lightboxCount.textContent = `${activeIndex + 1} / ${cards.length}`;
+        const multiple = cards.length > 1;
+        lightboxPrev.hidden = !multiple;
+        lightboxNext.hidden = !multiple;
+      };
+
+      questCards.forEach((card) => {
+        const openFromCard = () => {
+          showQuestAt(visibleQuestCards().indexOf(card));
+          questLightbox.showModal();
+        };
+        card.addEventListener("click", openFromCard);
+        card.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openFromCard(); }
+        });
+      });
+
+      questLightbox.querySelector(".quest-lightbox-close").addEventListener("click", () => questLightbox.close());
+      lightboxPrev.addEventListener("click", () => showQuestAt(activeIndex - 1));
+      lightboxNext.addEventListener("click", () => showQuestAt(activeIndex + 1));
+      questLightbox.addEventListener("click", (event) => { if (event.target === questLightbox) questLightbox.close(); });
+      questLightbox.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight") showQuestAt(activeIndex + 1);
+        if (event.key === "ArrowLeft") showQuestAt(activeIndex - 1);
+      });
+      questLightbox.addEventListener("close", () => document.body.classList.remove("quest-lightbox-open"));
+      // There's no native "open" event on <dialog>; wrap showModal to lock body scroll.
+      const openQuestLightbox = questLightbox.showModal.bind(questLightbox);
+      questLightbox.showModal = () => { document.body.classList.add("quest-lightbox-open"); openQuestLightbox(); };
+    }
+  }
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {

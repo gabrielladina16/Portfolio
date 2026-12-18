@@ -66,10 +66,10 @@
   .hero-aside > p { font-size: 15px; max-width: 90%; }
   .page-work .work, .page-playground .playground, .page-about .about { padding-top: 125px; }
   .work { padding: 90px 0 105px; }
-  .page-work .work { width: var(--work-shell); }
-  .page-work .work-intro { min-height: 0; margin: 0 0 48px; padding-top: 10px; }
-  .page-work .work-intro h1 { margin: 0 0 22px; font-size: clamp(29px,8.55vw,39px); }
-  .page-work .work-lead { max-width: 100%; font-size: 13px; }
+  .page-work .work, .page-playground .playground { width: var(--work-shell); }
+  .page-work .work-intro, .page-playground .work-intro { min-height: 0; margin: 0 0 48px; padding-top: 10px; }
+  .page-work .work-intro h1, .page-playground .work-intro h1 { margin: 0 0 22px; font-size: clamp(29px,8.55vw,39px); }
+  .page-work .work-lead, .page-playground .work-lead { max-width: 100%; font-size: 13px; }
   .paper-work-intro { min-height: 390px; padding-top: calc(env(safe-area-inset-top, 0px) + 125px); }
   .paper-work-intro h1 { margin-bottom: 22px; font-size: clamp(29px,8.55vw,39px); }
   .paper-work-intro h1 br, .paper-work-intro .work-lead br { display: none; }
@@ -87,7 +87,15 @@
   .section-heading { margin-bottom: 42px; }
   .section-heading h2, .about h2 { font-size: 46px; }
   .project-grid { grid-template-columns: 1fr; gap: 30px; }
-  .playground { padding: 90px 0 105px; }
+  .playground { padding: 0 0 105px; }
+  .quest-filters { gap: 4px; margin-bottom: 28px; }
+  .quest-filter { padding: 9px 14px; font-size: 13px; }
+  .quest-lightbox { width: min(600px, 86vw); max-height: 80svh; }
+  .quest-lightbox-tag { top: 16px; left: 16px; padding: 7px 12px; font-size: 9px; }
+  .quest-lightbox-top-right { top: 14px; right: 16px; gap: 6px; }
+  .quest-lightbox-close, .quest-lightbox-nav { width: 38px; height: 38px; }
+  .quest-lightbox-prev { left: 6px; }
+  .quest-lightbox-next { right: 6px; }
   .experiment-grid { grid-template-columns: 1fr; gap: 52px; }
   .home-gallery { height: 100svh; min-height: 620px; }
   .gallery-intro { top: calc(env(safe-area-inset-top, 0px) + 130px); left: 14px; width: calc(100vw - 28px); padding: 0; }

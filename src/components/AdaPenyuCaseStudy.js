@@ -1,6 +1,7 @@
 import { ProjectExplorer } from "./ProjectExplorer.js";
 import { CaseStudyFooter } from "./CaseStudyFooter.js";
 import { AdaPenyuFlow } from "./AdaPenyuFlow.js";
+import { AdaPenyuIterations } from "./AdaPenyuIterations.js";
 import { arrowUpRight } from "./icons.js";
 import heroMacImage from "../assets/adapenyu-hero-mac.webp";
 import heroPhoneImage from "../assets/adapenyu-hero-phone.webp";
@@ -160,11 +161,15 @@ export function AdaPenyuCaseStudy() {
         <div class="bocil-feature-media bocil-media-row adapenyu-maps-media">
           <figure class="adapenyu-maps-side"><img class="adapenyu-maps-filter" src="${filterImage}" alt="Sort and filter sheet with unknown turtles, sorting, and activity on land and underwater" /></figure>
           <figure class="adapenyu-maps-main">
-            <img class="adapenyu-maps-map" src="${mapImage}" alt="AdaPenyu map of Kuta beach showing turtle sighting pins, a date filter, and a selected sighting card" />
-            <img class="adapenyu-maps-detail" src="${detailImage}" alt="Sighting detail sheet for Adelotte with photo, date, time, location, coordinates, behavior, and notes" />
+            <div class="adapenyu-maps-group">
+              <div class="ap-screen adapenyu-maps-map" style="aspect-ratio:624 / 1352"><img src="${mapImage}" alt="AdaPenyu map of Kuta beach showing turtle sighting pins, a date filter, and a selected sighting card" /></div>
+              <img class="adapenyu-maps-detail" src="${detailImage}" alt="Sighting detail sheet for Adelotte with photo, date, time, location, coordinates, behavior, and notes" />
+            </div>
           </figure>
         </div>
       </section>
+
+      ${AdaPenyuIterations()}
 
       <section class="bocil-dark bocil-feature adapenyu-soon">
         <div class="bocil-feature-intro bocil-shell">

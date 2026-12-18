@@ -92,6 +92,62 @@
     "width": 760,
     "height": 1607
   },
+  "adapenyu-iter-callout-after.png": {
+    "width": 815,
+    "height": 1100
+  },
+  "adapenyu-iter-callout-before.png": {
+    "width": 815,
+    "height": 1100
+  },
+  "adapenyu-iter-capture-after-1.png": {
+    "width": 664,
+    "height": 1440
+  },
+  "adapenyu-iter-capture-after-2.png": {
+    "width": 664,
+    "height": 1440
+  },
+  "adapenyu-iter-capture-before-1.png": {
+    "width": 649,
+    "height": 1440
+  },
+  "adapenyu-iter-capture-before-2.png": {
+    "width": 662,
+    "height": 1440
+  },
+  "adapenyu-iter-condition-after.png": {
+    "width": 665,
+    "height": 1440
+  },
+  "adapenyu-iter-condition-before-1.png": {
+    "width": 663,
+    "height": 1440
+  },
+  "adapenyu-iter-condition-before-2.png": {
+    "width": 663,
+    "height": 1440
+  },
+  "adapenyu-iter-condition-sheet.png": {
+    "width": 806,
+    "height": 1360
+  },
+  "adapenyu-iter-map-after.png": {
+    "width": 663,
+    "height": 1440
+  },
+  "adapenyu-iter-map-before.png": {
+    "width": 662,
+    "height": 1440
+  },
+  "adapenyu-iter-match-after.png": {
+    "width": 664,
+    "height": 1440
+  },
+  "adapenyu-iter-match-before.png": {
+    "width": 662,
+    "height": 1440
+  },
   "adapenyu-map.png": {
     "width": 624,
     "height": 1352

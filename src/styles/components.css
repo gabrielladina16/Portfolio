@@ -115,7 +115,7 @@
 }
 .page-work .project-visual > * { z-index: 1; }
 /* Keep app screenshots and photos free of the page-wide grain overlay. */
-.page-work ~ .texture { opacity: 0; }
+.page-work ~ .texture, .page-playground ~ .texture { opacity: 0; }
 /* Fine, faint viewport-aligned grain only over device and app previews. */
 .project-app-preview > .project-app-media { display: block; width: 100%; height: auto; border-radius: inherit; }
 .page-work .placeholder-window { position: relative; }
