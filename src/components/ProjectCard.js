@@ -9,17 +9,22 @@ import bocilVideoPoster from "../assets/posters/bocil-home-screen.jpg";
 import sustainopiaImage from "../assets/sustainopia-cover.png";
 import brewtimeTimer from "../assets/brewtime-timer.png";
 import brewtimeHomeVideo from "../assets/brewtime-home-timer.mp4";
+import brewtimeCoverVideo from "../assets/brewtime-cover-phone.mp4";
+import brewtimeCoverPoster from "../assets/posters/brewtime-cover-phone.jpg";
 import brewtimeRecipeBottom from "../assets/brewtime-recipe-bottom-reference.png";
 import grabCardFront from "../assets/grab-card-1.png";
 import grabCardBack from "../assets/grab-card-2.png";
-import adapenyuCam from "../assets/adapenyu-cover-cam.webp";
-import adapenyuMap from "../assets/adapenyu-cover-map.webp";
+import adapenyuCoverVideo from "../assets/adapenyu-cover-phone.mp4";
+import adapenyuCoverPoster from "../assets/posters/adapenyu-cover-phone.jpg";
 
 export function ProjectCover(project, texturedPreview = false) {
-  if (project.id === "adapenyu") return `<div class="adapenyu-cover"><div class="adapenyu-cover-cam"><img src="${adapenyuCam}" alt="AdaPenyu camera identifying a sea turtle from its facial scale pattern" /></div><div class="adapenyu-cover-map"><img src="${adapenyuMap}" alt="" aria-hidden="true" /></div></div>`;
+  if (project.id === "adapenyu") return `<div class="adapenyu-cover"><div class="adapenyu-cover-phone"><video autoplay muted loop playsinline preload="metadata" poster="${adapenyuCoverPoster}" aria-label="AdaPenyu camera identifying a sea turtle from its facial scale pattern"><source src="${adapenyuCoverVideo}" type="video/mp4" /></video></div></div>`;
   if (project.id === "grab") return `<div class="grab-cover"><div class="grab-cover-card"><img class="grab-cover-face grab-cover-front" src="${grabCardFront}" alt="GrabMerchant e-money card featuring a merchant handing an order to a delivery driver" /><img class="grab-cover-face grab-cover-back" src="${grabCardBack}" alt="" aria-hidden="true" /></div></div>`;
   if (project.id === "higher-hopes") return `<div class="high-hopes-home-cover"><img class="high-hopes-cover-default" src="${highHopesScene}" alt="High Hopes monkey at the foot of a cliff during a forest fire" /><img class="high-hopes-cover-hover" src="${highHopesHover}" alt="" aria-hidden="true" /></div>`;
-  if (project.id === "brewtime") return `<div class="brewtime-cover"><div class="brewtime-cover-timer"><video autoplay muted loop playsinline preload="metadata" poster="${brewtimeTimer}" aria-label="BrewTime guided brewing timer demonstration"><source src="${brewtimeHomeVideo}" type="video/mp4" /></video></div><div class="brewtime-cover-recipe"><img src="${brewtimeRecipeBottom}" alt="BrewTime recipe steps and editing controls" /></div></div>`;
+  if (project.id === "brewtime") return `<div class="brewtime-cover">${texturedPreview
+    // Work page: one frameless, centred screen with rounded top corners, like the AdaPenyu cover.
+    ? `<div class="brewtime-cover-screen"><video autoplay muted loop playsinline preload="metadata" poster="${brewtimeCoverPoster}" aria-label="BrewTime guided brewing timer demonstration"><source src="${brewtimeCoverVideo}" type="video/mp4" /></video></div>`
+    : `<div class="brewtime-cover-timer"><video autoplay muted loop playsinline preload="metadata" poster="${brewtimeTimer}" aria-label="BrewTime guided brewing timer demonstration"><source src="${brewtimeHomeVideo}" type="video/mp4" /></video></div><div class="brewtime-cover-recipe"><img src="${brewtimeRecipeBottom}" alt="BrewTime recipe steps and editing controls" /></div>`}</div>`;
   if (project.id === "sustainopia") {
     const photo = `<img class="project-cover-photo" src="${sustainopiaImage}" alt="Sustainopia architectural rendering of landscaped circular public spaces" />`;
     return texturedPreview ? `<div class="project-photo-preview">${photo}</div>` : photo;

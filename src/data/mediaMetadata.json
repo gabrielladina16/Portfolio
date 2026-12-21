@@ -1,4 +1,24 @@
 {
+  "adapenyu-cover-phone.mp4": {
+    "width": 640,
+    "height": 1396,
+    "poster": "posters/adapenyu-cover-phone.jpg"
+  },
+  "adapenyu-dashboard.mp4": {
+    "width": 1662,
+    "height": 1044,
+    "poster": "posters/adapenyu-dashboard.jpg"
+  },
+  "adapenyu-mac-list.mp4": {
+    "width": 1662,
+    "height": 1044,
+    "poster": "posters/adapenyu-mac-list.jpg"
+  },
+  "adapenyu-mac-map.mp4": {
+    "width": 1662,
+    "height": 1044,
+    "poster": "posters/adapenyu-mac-map.jpg"
+  },
   "adapenyu-match.mp4": {
     "width": 1440,
     "height": 2698,
@@ -34,6 +54,11 @@
     "height": 1080,
     "poster": "posters/bocil-solution-robot.jpg"
   },
+  "brewtime-cover-phone.mp4": {
+    "width": 640,
+    "height": 1396,
+    "poster": "posters/brewtime-cover-phone.jpg"
+  },
   "brewtime-custom-recipe.mp4": {
     "width": 1440,
     "height": 2698,
@@ -68,13 +93,9 @@
     "width": 1078,
     "height": 1438
   },
-  "adapenyu-cover-cam.webp": {
-    "width": 576,
-    "height": 1220
-  },
-  "adapenyu-cover-map.webp": {
-    "width": 624,
-    "height": 1352
+  "adapenyu-cover-bg.png": {
+    "width": 1600,
+    "height": 1068
   },
   "adapenyu-detail.png": {
     "width": 806,
@@ -84,13 +105,13 @@
     "width": 590,
     "height": 1197
   },
-  "adapenyu-hero-mac.webp": {
-    "width": 2400,
-    "height": 1546
+  "adapenyu-hero-map.jpg": {
+    "width": 1300,
+    "height": 814
   },
-  "adapenyu-hero-phone.webp": {
-    "width": 760,
-    "height": 1607
+  "adapenyu-icon.png": {
+    "width": 256,
+    "height": 256
   },
   "adapenyu-iter-callout-after.png": {
     "width": 815,
@@ -147,6 +168,14 @@
   "adapenyu-iter-match-before.png": {
     "width": 662,
     "height": 1440
+  },
+  "adapenyu-mac-export.png": {
+    "width": 1100,
+    "height": 1310
+  },
+  "adapenyu-mac-map.png": {
+    "width": 1110,
+    "height": 908
   },
   "adapenyu-map.png": {
     "width": 624,
@@ -253,6 +282,10 @@
     "height": 2698
   },
   "grabmerchant-app-icon.png": {
+    "width": 512,
+    "height": 512
+  },
+  "grain-panel.jpg": {
     "width": 512,
     "height": 512
   },
@@ -524,6 +557,22 @@
     "width": 1200,
     "height": 2400
   },
+  "posters/adapenyu-cover-phone.jpg": {
+    "width": 640,
+    "height": 1396
+  },
+  "posters/adapenyu-dashboard.jpg": {
+    "width": 1280,
+    "height": 804
+  },
+  "posters/adapenyu-mac-list.jpg": {
+    "width": 1280,
+    "height": 804
+  },
+  "posters/adapenyu-mac-map.jpg": {
+    "width": 1280,
+    "height": 804
+  },
   "posters/adapenyu-match.jpg": {
     "width": 720,
     "height": 1349
@@ -551,6 +600,10 @@
   "posters/bocil-solution-robot.jpg": {
     "width": 1280,
     "height": 720
+  },
+  "posters/brewtime-cover-phone.jpg": {
+    "width": 640,
+    "height": 1396
   },
   "posters/brewtime-custom-recipe.jpg": {
     "width": 1280,
@@ -603,6 +656,206 @@
   "previews/sustainopia-cover.webp": {
     "width": 1280,
     "height": 719
+  },
+  "quests/art-1-1.jpg": {
+    "width": 1000,
+    "height": 1414
+  },
+  "quests/art-1-2.jpg": {
+    "width": 1000,
+    "height": 1414
+  },
+  "quests/art-1-3.png": {
+    "width": 1385,
+    "height": 1385
+  },
+  "quests/art-1-4.png": {
+    "width": 1385,
+    "height": 1385
+  },
+  "quests/art-1-5.png": {
+    "width": 1385,
+    "height": 1385
+  },
+  "quests/art-2-1.jpg": {
+    "width": 1000,
+    "height": 1414
+  },
+  "quests/art-2-2.jpg": {
+    "width": 1000,
+    "height": 1414
+  },
+  "quests/art-2-3.png": {
+    "width": 1385,
+    "height": 1385
+  },
+  "quests/art-2-4.png": {
+    "width": 1385,
+    "height": 1385
+  },
+  "quests/art-2-5.png": {
+    "width": 1385,
+    "height": 1385
+  },
+  "quests/art-3-1.png": {
+    "width": 1385,
+    "height": 1385
+  },
+  "quests/art-3-2.jpg": {
+    "width": 1000,
+    "height": 1250
+  },
+  "quests/art-3-3.jpg": {
+    "width": 1000,
+    "height": 1250
+  },
+  "quests/art-3-4.png": {
+    "width": 1385,
+    "height": 1385
+  },
+  "quests/art-3-5.png": {
+    "width": 1385,
+    "height": 1385
+  },
+  "quests/art-4-1.jpg": {
+    "width": 1000,
+    "height": 1000
+  },
+  "quests/art-4-2.jpg": {
+    "width": 1000,
+    "height": 1000
+  },
+  "quests/art-4-3.jpg": {
+    "width": 1000,
+    "height": 1000
+  },
+  "quests/art-4-4.jpg": {
+    "width": 1000,
+    "height": 750
+  },
+  "quests/art-4-5.png": {
+    "width": 1385,
+    "height": 1385
+  },
+  "quests/art-4-6.png": {
+    "width": 1385,
+    "height": 1385
+  },
+  "quests/travel-1-1.jpg": {
+    "width": 1000,
+    "height": 1778
+  },
+  "quests/travel-1-2.jpg": {
+    "width": 1000,
+    "height": 666
+  },
+  "quests/travel-1-3.jpg": {
+    "width": 1000,
+    "height": 1500
+  },
+  "quests/travel-1-4.jpg": {
+    "width": 1000,
+    "height": 666
+  },
+  "quests/travel-1-5.jpg": {
+    "width": 1000,
+    "height": 1620
+  },
+  "quests/travel-1-6.jpg": {
+    "width": 1000,
+    "height": 564
+  },
+  "quests/travel-1-7.jpg": {
+    "width": 1000,
+    "height": 930
+  },
+  "quests/travel-2-1.jpg": {
+    "width": 1000,
+    "height": 666
+  },
+  "quests/travel-2-2.jpg": {
+    "width": 1000,
+    "height": 666
+  },
+  "quests/travel-2-3.jpg": {
+    "width": 1000,
+    "height": 1778
+  },
+  "quests/travel-2-4.jpg": {
+    "width": 1000,
+    "height": 1580
+  },
+  "quests/travel-2-5.jpg": {
+    "width": 1000,
+    "height": 1776
+  },
+  "quests/travel-2-6.jpg": {
+    "width": 1000,
+    "height": 1362
+  },
+  "quests/travel-3-1.jpg": {
+    "width": 1000,
+    "height": 1500
+  },
+  "quests/travel-3-2.jpg": {
+    "width": 1000,
+    "height": 666
+  },
+  "quests/travel-3-3.jpg": {
+    "width": 1000,
+    "height": 666
+  },
+  "quests/travel-3-4.jpg": {
+    "width": 1000,
+    "height": 666
+  },
+  "quests/travel-3-5.jpg": {
+    "width": 1000,
+    "height": 1498
+  },
+  "quests/travel-3-6.jpg": {
+    "width": 1000,
+    "height": 564
+  },
+  "quests/travel-3-7.jpg": {
+    "width": 1000,
+    "height": 1402
+  },
+  "quests/travel-3-8.jpg": {
+    "width": 1000,
+    "height": 684
+  },
+  "quests/travel-4-1.jpg": {
+    "width": 1000,
+    "height": 1774
+  },
+  "quests/travel-4-2.jpg": {
+    "width": 1000,
+    "height": 666
+  },
+  "quests/travel-4-3.jpg": {
+    "width": 1000,
+    "height": 1498
+  },
+  "quests/travel-4-4.jpg": {
+    "width": 1000,
+    "height": 564
+  },
+  "quests/travel-4-5.jpg": {
+    "width": 1000,
+    "height": 1776
+  },
+  "quests/travel-4-6.jpg": {
+    "width": 1000,
+    "height": 1462
+  },
+  "quests/video-instagram-flow.jpg": {
+    "width": 360,
+    "height": 640
+  },
+  "quests/video-youtube-talibeng.jpg": {
+    "width": 1280,
+    "height": 720
   },
   "sustainopia-birdeye.png": {
     "width": 2708,

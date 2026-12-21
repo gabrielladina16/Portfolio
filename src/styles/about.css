@@ -101,13 +101,13 @@
   align-items: start;
 }
 
-/* A single light, full-width dashed rule between each segment. */
+/* A single full-width, hand-drawn rule between each segment (same sketch style as the AdaPenyu flow). */
 .about-segment::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: repeating-linear-gradient(to right, rgba(17, 17, 15, .18) 0 14px, transparent 14px 28px);
+  inset: -4px 0 auto;
+  height: 8px;
+  background: url("../assets/sketch-rule.svg") left center / 100% 8px no-repeat;
 }
 
 .about-section-title {

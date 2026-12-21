@@ -119,7 +119,7 @@
 /* Fine, faint viewport-aligned grain only over device and app previews. */
 .project-app-preview > .project-app-media { display: block; width: 100%; height: auto; border-radius: inherit; }
 .page-work .placeholder-window { position: relative; }
-.page-work :is(.project-app-preview, .placeholder-window, .adapenyu-cover-cam, .adapenyu-cover-map, .brewtime-cover-timer, .brewtime-cover-recipe, .grab-cover-card, .high-hopes-home-cover, .project-photo-preview)::after {
+.page-work :is(.project-app-preview, .placeholder-window, .adapenyu-cover-phone, .brewtime-cover-screen, .brewtime-cover-timer, .brewtime-cover-recipe, .grab-cover-card, .high-hopes-home-cover, .project-photo-preview)::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -131,6 +131,10 @@
   mix-blend-mode: multiply;
 }
 .project-photo-preview { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.page-work :is(.adapenyu-cover-phone, .brewtime-cover-screen)::after {
+  -webkit-mask: url("../assets/cover-screen-mask.svg") center / 100% 100% no-repeat;
+  mask: url("../assets/cover-screen-mask.svg") center / 100% 100% no-repeat;
+}
 .page-work .brewtime-cover-timer::after {
   -webkit-mask: url("../assets/brewtime-device-mask.svg") center / 100% 100% no-repeat;
   mask: url("../assets/brewtime-device-mask.svg") center / 100% 100% no-repeat;

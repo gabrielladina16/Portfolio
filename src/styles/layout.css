@@ -5,30 +5,55 @@
   pointer-events: none; isolation: isolate;
   font-family: var(--heading);
 }
-.site-header::before,
-.site-header::after {
-  content: ""; position: absolute; z-index: 0; top: -32px; left: 50%;
-  width: 100vw; height: 185px; transform: translateX(-50%); pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, rgba(0,0,0,.7) 58%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 35%, rgba(0,0,0,.7) 58%, transparent 100%);
+/* Progressive blur behind the nav (benchmarked on taamannae.dev): six stacked layers (1–24px), each
+   blurring more than the last and masked to its own band, so the blur grows smoothly toward the top. */
+.site-header > .nav-blur {
+  position: absolute; z-index: 0; top: -32px; left: 50%; transform: translateX(-50%);
+  width: 100vw; height: 140px; pointer-events: none;
 }
-.site-header::before {
+.nav-blur i { position: absolute; inset: 0; }
+.nav-blur i:nth-child(1) { z-index: 1; backdrop-filter: blur(1px); -webkit-backdrop-filter: blur(1px); -webkit-mask-image: linear-gradient(to top, transparent 12.5%, #000 25%, #000 37.5%, transparent 50%); mask-image: linear-gradient(to top, transparent 12.5%, #000 25%, #000 37.5%, transparent 50%); }
+.nav-blur i:nth-child(2) { z-index: 2; backdrop-filter: blur(1.5px); -webkit-backdrop-filter: blur(1.5px); -webkit-mask-image: linear-gradient(to top, transparent 25%, #000 37.5%, #000 50%, transparent 62.5%); mask-image: linear-gradient(to top, transparent 25%, #000 37.5%, #000 50%, transparent 62.5%); }
+.nav-blur i:nth-child(3) { z-index: 3; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); -webkit-mask-image: linear-gradient(to top, transparent 37.5%, #000 50%, #000 62.5%, transparent 75%); mask-image: linear-gradient(to top, transparent 37.5%, #000 50%, #000 62.5%, transparent 75%); }
+.nav-blur i:nth-child(4) { z-index: 4; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); -webkit-mask-image: linear-gradient(to top, transparent 50%, #000 62.5%, #000 75%, transparent 87.5%); mask-image: linear-gradient(to top, transparent 50%, #000 62.5%, #000 75%, transparent 87.5%); }
+.nav-blur i:nth-child(5) { z-index: 5; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); -webkit-mask-image: linear-gradient(to top, transparent 62.5%, #000 75%, #000 87.5%, transparent); mask-image: linear-gradient(to top, transparent 62.5%, #000 75%, #000 87.5%, transparent); }
+.nav-blur i:nth-child(6) { z-index: 6; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); -webkit-mask-image: linear-gradient(to top, transparent 75%, #000 87.5%, #000); mask-image: linear-gradient(to top, transparent 75%, #000 87.5%, #000); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   /* Keep a visible surface when browser/OS transparency effects are disabled. */
-  background: linear-gradient(to bottom, rgba(235,235,233,.28), rgba(235,235,233,.12) 55%, transparent);
-  backdrop-filter: blur(10px) saturate(105%); -webkit-backdrop-filter: blur(10px) saturate(105%);
+  .nav-blur { background: linear-gradient(to bottom, rgba(235,235,233,.6), transparent); }
 }
-.site-header::after {
+/* Subtle paper texture over the nav band, fading out with the blur. */
+.nav-grain {
+  position: fixed; z-index: 101; top: 0; left: 0; width: 100%; height: 140px; pointer-events: none;
   background: url("../assets/textureee.png") center top / 640px auto repeat;
-  opacity: .3;
+  opacity: .5;
+  /* Fade out downward, and leave a hole over the avatar (--brand-x/-y/-r set by interactions.js) so it stays clean white. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent), radial-gradient(circle var(--brand-r, 0px) at var(--brand-x, -99px) var(--brand-y, -99px), transparent 98%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 45%, transparent), radial-gradient(circle var(--brand-r, 0px) at var(--brand-x, -99px) var(--brand-y, -99px), transparent 98%, #000 100%);
+  mask-composite: intersect;
 }
 .site-header > * { position: relative; z-index: 1; pointer-events: auto; }
 .brand { display: flex; align-items: center; font-weight: 600; transition: transform .3s ease; }
 .brand:hover { transform: rotate(-4deg); }
 .brand-name { display: none; }
 .brand-mark { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--ink); color: var(--paper); box-shadow: 0 8px 24px rgba(17,17,15,.12); font-size: 13px; letter-spacing: -.04em; }
-.brand-initials, .brand-back { grid-area: 1 / 1; }
+.brand-back { grid-area: 1 / 1; }
+/* Avatar: the drawing on a white circle; pupils follow the cursor and blink now and then (interactions.js). */
+.brand-mark:has(.brand-avatar) { position: relative; background: #fff; }
+.brand-mark { --mark: 54px; }
+/* Hair stays masked inside the circle; on hover the mask opens and the hair falls out below it. */
+.brand-avatar { position: absolute; left: 0; top: 0; display: block; width: 100%; height: auto; overflow: visible;
+  clip-path: circle(calc(var(--mark) / 2) at 50% calc(var(--mark) / 2)); transition: clip-path .4s cubic-bezier(.2,.8,.2,1); }
+.brand:hover .brand-avatar, .brand:focus-visible .brand-avatar { clip-path: circle(var(--mark) at 50% calc(var(--mark) / 2)); }
+.avatar-pupils { fill: #000; }
+.avatar-pupils ellipse { transition: transform .12s ease-out; }
+.avatar-lids { display: none; }
+.brand-avatar.is-blinking .avatar-pupils { display: none; }
+.brand-avatar.is-blinking .avatar-lids { display: inline; }
+.brand.is-project-back .brand-mark { background: var(--ink); }
 .brand-back { display: none; width: 26px; height: 26px; }
-.brand.is-project-back .brand-initials { display: none; }
+.brand.is-project-back .brand-avatar { display: none; }
 .brand.is-project-back .brand-back { display: block; }
 .main-nav {
   display: flex; gap: 7px; align-items: center; padding: 5px;
@@ -52,6 +77,12 @@
   backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
 }
 .menu-button { display: none; border: 0; background: transparent; cursor: pointer; }
+/* Over dark sections (set by interactions.js), the nav switches to light text so it stays readable. */
+.site-header.is-on-dark:not(.menu-open) .main-nav a { color: #a3a39f; }
+.site-header.is-on-dark:not(.menu-open) .main-nav a:hover,
+.site-header.is-on-dark:not(.menu-open) .main-nav a.is-active { color: #f3f2ee; }
+.site-header.is-on-dark:not(.menu-open) .menu-button { color: #f3f2ee; border-color: rgba(255,255,255,.14); }
+.menu-button { transition: color .3s, border-color .3s; }
 .holding-page { min-height: 100svh; }
 
 /* 2.5D paper keychain Home */
@@ -120,6 +151,8 @@
 .section-heading { display: grid; grid-template-columns: 1fr 2fr; margin-bottom: 70px; }
 .section-heading h2, .about h2 { margin: 0; font-size: clamp(45px, 5.7vw, 87px); line-height: .98; letter-spacing: -.055em; }
 .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+/* A lone card on the last row sits in the middle instead of hugging the left. */
+.project-grid > .project-card:last-child:nth-child(3n + 1) { grid-column: 2; }
 
 /* Paper-art Work page */
 .paper-work { position: relative; z-index: 1; padding: 0 0 18vh; }
@@ -165,8 +198,8 @@
 .bocil-shell { width: min(1120px,calc(100vw - 128px)); margin-inline: auto; }
 .bocil-hero { padding-top: 150px; padding-bottom: 92px; }
 .bocil-hero-media { position: relative; width: 100%; height: clamp(360px,36vw,560px); display: grid; place-items: end center; overflow: hidden; isolation: isolate; border-radius: 0; background: transparent; }
-.bocil-hero-media::after { content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none; background: url("../assets/textureee.png") center / 2600px auto repeat fixed; opacity: .14; mix-blend-mode: multiply; }
-.bocil-hero-media::before { content: ""; position: absolute; z-index: 0; inset: 0; background: #111d2a; pointer-events: none; }
+.bocil-hero-media::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: url("../assets/grain-panel.jpg") center / 600px auto repeat fixed; opacity: .5; mix-blend-mode: overlay; }
+.bocil-hero-media::before { content: ""; position: absolute; z-index: -2; inset: 0; background: #111d2a; pointer-events: none; }
 .bocil-hero-media .bocil-image { position: relative; z-index: 1; width: min(60%, 800px); overflow: hidden; border-radius: 10px; }
 @media (max-width: 680px) {
   .bocil-hero-media { height: clamp(240px, 66vw, 360px); }
@@ -223,7 +256,8 @@
 .bocil-solution-media, .bocil-feature-media { margin-top: 60px; display: grid; grid-template-columns: var(--media-columns, minmax(0,1fr) minmax(0,1fr)); gap: clamp(12px,1.5vw,24px); }
 .bocil-media-row { width: 100%; }
 .bocil-solution-media figure, .bocil-feature-media figure { position: relative; isolation: isolate; contain: paint; min-width: 0; margin: 0; padding: clamp(36px,4vw,64px); display: grid; place-items: center; overflow: hidden; background: #111d2a; }
-.bocil-media-row figure::after { content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none; background: url("../assets/textureee.png") center / 2600px auto repeat fixed; opacity: .14; mix-blend-mode: multiply; }
+/* Panel grain: clear light-and-dark speckle that stays fixed to the viewport while the page scrolls (as on taamannae.dev). Sits behind the panel content. */
+.bocil-media-row figure::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: url("../assets/grain-panel.jpg") center / 600px auto repeat fixed; opacity: .5; mix-blend-mode: overlay; }
 .bocil-solution-media .bocil-image, .bocil-feature-media .bocil-image { display: block; width: 100%; max-height: 570px; border-radius: 10px; object-fit: contain; }
 .bocil-media-row .bocil-image { position: relative; z-index: 1; overflow: hidden; border-radius: 10px; }
 .bocil-image > img, .bocil-image > video { display: block; width: 100%; height: auto; border-radius: 10px; }
@@ -323,6 +357,17 @@
 .quest-card--tall { aspect-ratio: 3 / 4; }
 .quest-card--medium { aspect-ratio: 1 / 1; }
 .quest-card--short { aspect-ratio: 4 / 3; }
+/* Photos keep their own shape (aspect-ratio set inline) with softly rounded corners, no hover caption. */
+.quest-card--photo { border-radius: 8px; background: #d9d9d6; cursor: zoom-in; }
+.quest-card.quest-card--photo::before, .quest-card.quest-card--photo::after { content: none; }
+.quest-card--photo > img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.75,.25,1); }
+.quest-card--photo:hover > img, .quest-card--photo:focus-visible > img { transform: scale(1.03); }
+.quest-card--photo:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* Video cards: a frosted play button over the thumbnail (also covers the one baked into Instagram's). */
+.quest-card--video { cursor: pointer; }
+.quest-card-play { position: absolute; z-index: 2; top: 50%; left: 50%; display: grid; place-items: center; width: clamp(52px, 32%, 84px); aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; background: rgba(40,40,38,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; transition: transform .3s ease, background .3s ease; }
+.quest-card-play svg { width: 38%; height: 38%; margin-left: 6%; }
+.quest-card--video:hover .quest-card-play, .quest-card--video:focus-visible .quest-card-play { transform: scale(1.08); background: rgba(40,40,38,.7); }
 .quest-card::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: url("../assets/textureee.png") center / cover; opacity: .16; mix-blend-mode: multiply; }
 .quest-card::after { content: ""; position: absolute; z-index: 1; inset: auto 0 0 0; height: 48%; background: linear-gradient(to top, rgba(17,17,15,.68), transparent); opacity: 0; transition: opacity .3s ease; pointer-events: none; }
 .quest-card:hover::after, .quest-card:focus-visible::after { opacity: 1; }
@@ -338,14 +383,21 @@
 .quest-lightbox { position: fixed; inset: 0; margin: auto; width: min(600px, 90vw); max-width: min(600px, 90vw); max-height: 86svh; padding: 0; border: 0; border-radius: 0; background: transparent; overflow: visible; }
 .quest-lightbox::backdrop { background: rgba(17,17,15,.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .quest-lightbox-media { width: 100%; max-height: min(70svh, 680px); aspect-ratio: var(--lightbox-ar, 1); border-radius: var(--radius); background: #d9d9d9; }
+/* A photo fits within the viewport height at its own shape, centred. */
+.quest-lightbox-media.has-image { width: min(100%, calc(min(78svh, 760px) * (var(--lightbox-ar)))); max-height: min(78svh, 760px); margin-inline: auto; overflow: hidden; border-radius: 8px; }
+.quest-lightbox-media.has-image > iframe { display: block; width: 100%; height: 100%; border: 0; background: #000; }
+.quest-lightbox-media.has-image > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .quest-lightbox-caption { margin: 20px auto 0; max-width: 100%; text-align: center; }
-.quest-lightbox-title { margin: 0; color: var(--ink); font-family: var(--heading); font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+.quest-lightbox-title { margin: 0; color: #fff; font-family: var(--heading); font-size: 17px; font-weight: 500; letter-spacing: -.01em; }
 .quest-lightbox-desc { margin: 6px 0 0; color: var(--body-on-light); font-size: 14px; line-height: 1.5; }
 .quest-lightbox-tag { position: fixed; top: 40px; left: 40px; padding: 8px 14px; border-radius: 999px; background: rgba(235,235,233,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--ink); font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .quest-lightbox-top-right { position: fixed; top: 32px; right: 40px; display: grid; justify-items: center; gap: 8px; }
-.quest-lightbox-close, .quest-lightbox-nav { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(235,235,233,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--ink); cursor: pointer; transition: background .2s ease; }
+/* Close, previous and next share one look: a soft grey circle with a dark icon. */
+.quest-lightbox-close, .quest-lightbox-nav { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #dcdcd8; color: var(--ink); cursor: pointer; transition: background .2s ease; }
+.quest-lightbox-close svg, .quest-lightbox-nav svg { width: 18px; height: 18px; }
+.quest-lightbox:focus { outline: none; }
 .quest-lightbox-close:hover, .quest-lightbox-nav:hover { background: #fff; }
-.quest-lightbox-count { margin: 0; color: var(--muted); font-size: 12px; font-weight: 600; }
+.quest-lightbox-count { margin: 0; color: #fff; font-size: 12px; font-weight: 500; }
 .quest-lightbox-nav { position: fixed; top: 50%; transform: translateY(-50%); }
 .quest-lightbox-prev { left: 40px; }
 .quest-lightbox-next { right: 40px; }

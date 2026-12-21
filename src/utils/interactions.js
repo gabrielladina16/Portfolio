@@ -1,3 +1,4 @@
+import { questIntros } from "../components/Playground.js";
 import { initBocilPreviewMotion } from "./bocilPreviewMotion.js";
 import { initVideoCameraMotion } from "./videoCameraMotion.js";
 import { initVideoSwitch } from "./videoSwitch.js";
@@ -45,6 +46,7 @@ export function initInteractions(currentRoute = "home") {
     window.addEventListener("blur", () => showPose("middle"), { signal });
   });
   const header = document.querySelector("[data-header]");
+  initAvatarEyes(headerScrollController.signal);
   const menuButton = document.querySelector(".menu-button");
   const nav = document.querySelector(".main-nav");
 
@@ -82,25 +84,55 @@ export function initInteractions(currentRoute = "home") {
     // Positioned masonry, computed here rather than via CSS column-count: Safari
     // miscalculates column breaks whenever children are hidden/shown (exactly what
     // the filters do), leaving ghost boxes and orphaned hover overlays.
+    // The All tab mixes everything in a fresh random order on each visit; single categories keep their curated order.
+    const shuffledQuestCards = [...questCards];
+    for (let index = shuffledQuestCards.length - 1; index > 0; index -= 1) {
+      const swap = Math.floor(Math.random() * (index + 1));
+      [shuffledQuestCards[index], shuffledQuestCards[swap]] = [shuffledQuestCards[swap], shuffledQuestCards[index]];
+    }
+    const questOrder = () => (questGrid.dataset.activeFilter === "all" ? shuffledQuestCards : questCards);
     const layoutQuestGrid = () => {
       const gap = 16;
       const columns = window.innerWidth <= 680 ? 1 : window.innerWidth <= 1050 ? 2 : 4;
       const columnWidth = (questGrid.clientWidth - gap * (columns - 1)) / columns;
       const columnHeights = new Array(columns).fill(0);
-      questCards.forEach((card) => {
-        if (card.hidden) return;
+      // On the 4-column grid, curated cards (data-column) go in their own column, in order;
+      // anything else, and the narrower layouts, fill the shortest column.
+      const visible = questOrder().filter((card) => !card.hidden);
+      const curated = columns === 4 && questGrid.dataset.activeFilter !== "all" ? visible.filter((card) => card.dataset.column !== undefined) : [];
+      const ordered = curated.length ? [...curated, ...visible.filter((card) => !curated.includes(card))] : visible;
+      const lastInColumn = new Array(columns).fill(null);
+      ordered.forEach((card) => {
+        card.style.removeProperty("height");
         card.style.setProperty("--quest-w", `${columnWidth}px`);
-        const columnIndex = columnHeights.indexOf(Math.min(...columnHeights));
+        const fixedColumn = curated.includes(card) ? Number(card.dataset.column) : -1;
+        const columnIndex = fixedColumn >= 0 ? fixedColumn : columnHeights.indexOf(Math.min(...columnHeights));
         const y = columnHeights[columnIndex];
         card.style.setProperty("--quest-x", `${columnIndex * (columnWidth + gap)}px`);
         card.style.setProperty("--quest-y", `${y}px`);
         columnHeights[columnIndex] = y + card.getBoundingClientRect().height + gap;
+        lastInColumn[columnIndex] = card;
       });
+      // Photography columns end on one line: trim the last card of each longer column (the photo
+      // crops to fit) down to the shortest column's bottom. Art keeps its natural, uneven ends.
+      if (questGrid.dataset.activeFilter === "Photography" && curated.length && curated.length === ordered.length) {
+        const bottom = Math.min(...columnHeights.filter((height, index) => lastInColumn[index]));
+        lastInColumn.forEach((card, index) => {
+          if (!card) return;
+          const excess = columnHeights[index] - bottom;
+          if (excess > 0.5) {
+            card.style.height = `${card.getBoundingClientRect().height - excess}px`;
+            columnHeights[index] = bottom;
+          }
+        });
+      }
       questGrid.style.height = `${Math.max(0, ...columnHeights) - gap}px`;
       questGrid.classList.add("is-laid-out");
     };
     const applyQuestFilter = (category) => {
       questGrid.dataset.activeFilter = category;
+      const lead = document.querySelector("[data-quest-lead]");
+      if (lead) lead.textContent = questIntros[category] ?? questIntros.all;
       questCards.forEach((card) => { card.hidden = category !== "all" && card.dataset.category !== category; });
       questFilterButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.questFilter === category));
       layoutQuestGrid();
@@ -125,7 +157,7 @@ export function initInteractions(currentRoute = "home") {
       const lightboxNext = questLightbox.querySelector(".quest-lightbox-next");
       let activeIndex = 0;
 
-      const visibleQuestCards = () => questCards.filter((card) => !card.hidden);
+      const visibleQuestCards = () => questOrder().filter((card) => !card.hidden);
 
       const showQuestAt = (index) => {
         const cards = visibleQuestCards();
@@ -133,9 +165,27 @@ export function initInteractions(currentRoute = "home") {
         activeIndex = (index + cards.length) % cards.length;
         const card = cards[activeIndex];
         const size = [...card.classList].find((name) => name.startsWith("quest-card--"))?.replace("quest-card--", "");
-        lightboxMedia.style.setProperty("--lightbox-ar", lightboxAspect[size] ?? "1 / 1");
+        lightboxMedia.style.setProperty("--lightbox-ar", card.dataset.ratio ?? lightboxAspect[size] ?? "1 / 1");
+        lightboxMedia.classList.toggle("has-image", Boolean(card.dataset.image));
+        lightboxMedia.replaceChildren();
+        if (card.dataset.embed) {
+          lightboxMedia.style.setProperty("--lightbox-ar", card.dataset.embedRatio);
+          const frame = document.createElement("iframe");
+          frame.src = card.dataset.embed;
+          frame.title = card.dataset.title || card.dataset.alt || "Video";
+          frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+          frame.allowFullscreen = true;
+          frame.referrerPolicy = "strict-origin-when-cross-origin";
+          lightboxMedia.append(frame);
+        } else if (card.dataset.image) {
+          const image = document.createElement("img");
+          image.src = card.dataset.image;
+          image.alt = card.dataset.alt ?? "";
+          lightboxMedia.append(image);
+        }
         lightboxTag.textContent = card.dataset.category;
         lightboxTitle.textContent = card.dataset.title;
+        lightboxTitle.hidden = !card.dataset.title;
         lightboxDesc.hidden = !card.dataset.description;
         lightboxDesc.textContent = card.dataset.description ?? "";
         lightboxCount.textContent = `${activeIndex + 1} / ${cards.length}`;
@@ -163,10 +213,10 @@ export function initInteractions(currentRoute = "home") {
         if (event.key === "ArrowRight") showQuestAt(activeIndex + 1);
         if (event.key === "ArrowLeft") showQuestAt(activeIndex - 1);
       });
-      questLightbox.addEventListener("close", () => document.body.classList.remove("quest-lightbox-open"));
+      questLightbox.addEventListener("close", () => { document.body.classList.remove("quest-lightbox-open"); lightboxMedia.replaceChildren(); }); // also stops a playing video
       // There's no native "open" event on <dialog>; wrap showModal to lock body scroll.
       const openQuestLightbox = questLightbox.showModal.bind(questLightbox);
-      questLightbox.showModal = () => { document.body.classList.add("quest-lightbox-open"); openQuestLightbox(); };
+      questLightbox.showModal = () => { document.body.classList.add("quest-lightbox-open"); openQuestLightbox(); questLightbox.focus(); }; // focus the dialog, not the close button, so no focus ring shows on open
     }
   }
 
@@ -444,8 +494,42 @@ export function initInteractions(currentRoute = "home") {
   const projectHero = document.querySelector(".bocil-case .bocil-hero");
   const composeMedia = document.querySelector(".typelab-compose-media");
   const texture = document.querySelector(".texture");
+  const mainNav = header.querySelector(".main-nav");
+  // Is the page behind the nav dark? Walk up from what's under the nav's centre to the first
+  // mostly-opaque background colour and check its luminance.
+  const isDarkBehind = (x, y) => {
+    for (const el of document.elementsFromPoint(x, y)) {
+      if (el.closest(".site-header") || el.matches(".texture, .nav-grain")) continue;
+      for (let node = el; node && node !== document.documentElement; node = node.parentElement) {
+        const match = getComputedStyle(node).backgroundColor.match(/rgba?\(([^)]+)\)/);
+        if (!match) continue;
+        const [r, g, b, a = 1] = match[1].split(",").map(Number);
+        if (a > .5) return (.2126 * r + .7152 * g + .0722 * b) / 255 < .45;
+      }
+      return false;
+    }
+    return false;
+  };
+  const updateNavTone = () => {
+    const target = mainNav?.offsetParent ? mainNav : menuButton;
+    if (!target) return;
+    const rect = target.getBoundingClientRect();
+    header.classList.toggle("is-on-dark", isDarkBehind(rect.left + rect.width / 2, rect.top + rect.height / 2));
+  };
+  const navGrain = document.querySelector(".nav-grain");
+  const brandMark = header.querySelector(".brand-mark");
+  const placeGrainHole = () => {
+    if (!navGrain || !brandMark) return;
+    const box = brandMark.getBoundingClientRect();
+    navGrain.style.setProperty("--brand-x", `${box.left + box.width / 2}px`);
+    navGrain.style.setProperty("--brand-y", `${box.top + box.height / 2}px`);
+    navGrain.style.setProperty("--brand-r", `${box.width / 2 + 1}px`);
+  };
   const updateHeader = () => {
     header.classList.toggle("is-scrolled", window.scrollY > 30);
+    requestAnimationFrame(placeGrainHole);
+    setTimeout(placeGrainHole, 350); // again once the brand's scroll nudge has finished
+    updateNavTone();
     const showBack = Boolean(projectHero && projectHero.getBoundingClientRect().bottom <= header.getBoundingClientRect().bottom);
     brand.classList.toggle("is-project-back", showBack);
     brand.setAttribute("aria-label", showBack ? "Back to Work" : "Go to work");
@@ -533,4 +617,50 @@ export function initInteractions(currentRoute = "home") {
       viewport?.dispatchEvent(new Event("galleryresume"));
     });
   }
+}
+
+// Header avatar: pupils look toward the cursor, and the eyes blink every few seconds.
+// The header is re-rendered on each page, so listeners start once and always use the current avatar.
+let avatarEyesStarted = false;
+function initAvatarEyes() {
+  if (avatarEyesStarted || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  avatarEyesStarted = true;
+  const currentAvatar = () => document.querySelector("[data-avatar]");
+  const reach = { x: 26, y: 16 }; // how far a pupil may travel inside the lens, in drawing units
+  let frame;
+  const look = (clientX, clientY) => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const avatar = currentAvatar();
+      const box = avatar?.getBoundingClientRect();
+      if (!box?.width) return;
+      const view = avatar.viewBox.baseVal;
+      const scale = box.width / view.width;
+      avatar.querySelectorAll("[data-pupil]").forEach((pupil) => {
+        const cx = box.left + (Number(pupil.getAttribute("cx")) - view.x) * scale;
+        const cy = box.top + (Number(pupil.getAttribute("cy")) - view.y) * scale;
+        const dx = clientX - cx;
+        const dy = clientY - cy;
+        const distance = Math.hypot(dx, dy) || 1;
+        const pull = Math.min(1, distance / 260);
+        pupil.style.transform = `translate(${(dx / distance) * reach.x * pull}px, ${(dy / distance) * reach.y * pull}px)`;
+      });
+    });
+  };
+  window.addEventListener("pointermove", (event) => look(event.clientX, event.clientY), { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => currentAvatar()?.querySelectorAll("[data-pupil]").forEach((pupil) => { pupil.style.transform = ""; }));
+  const blink = () => {
+    const avatar = currentAvatar();
+    if (!avatar) return;
+    avatar.classList.add("is-blinking");
+    setTimeout(() => avatar.classList.remove("is-blinking"), 150);
+  };
+  const scheduleBlink = () => {
+    setTimeout(() => {
+      blink();
+      if (Math.random() < .25) setTimeout(blink, 300); // the occasional double blink
+      scheduleBlink();
+    }, 2500 + Math.random() * 3500);
+  };
+  scheduleBlink();
 }

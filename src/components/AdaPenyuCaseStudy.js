@@ -3,8 +3,10 @@ import { CaseStudyFooter } from "./CaseStudyFooter.js";
 import { AdaPenyuFlow } from "./AdaPenyuFlow.js";
 import { AdaPenyuIterations } from "./AdaPenyuIterations.js";
 import { arrowUpRight } from "./icons.js";
-import heroMacImage from "../assets/adapenyu-hero-mac.webp";
-import heroPhoneImage from "../assets/adapenyu-hero-phone.webp";
+import heroIcon from "../assets/adapenyu-icon.png";
+import heroMap from "../assets/adapenyu-hero-map.jpg";
+import heroIdentify from "../assets/adapenyu-iter-capture-after-2.png";
+import heroMatches from "../assets/adapenyu-iter-match-after.png";
 
 const APP_STORE_URL = "https://apps.apple.com/id/app/adapenyu/id6804198634";
 const WEBSITE_URL = "https://www.adapenyu.com";
@@ -23,20 +25,33 @@ import sightingPoster from "../assets/posters/adapenyu-sighting.jpg";
 import mapImage from "../assets/adapenyu-map.png";
 import filterImage from "../assets/adapenyu-filter.png";
 import detailImage from "../assets/adapenyu-detail.png";
+import dashboardVideo from "../assets/adapenyu-dashboard.mp4";
+import dashboardPoster from "../assets/posters/adapenyu-dashboard.jpg";
+import macMapImage from "../assets/adapenyu-mac-map.png";
+import macMapVideo from "../assets/adapenyu-mac-map.mp4";
+import macMapPoster from "../assets/posters/adapenyu-mac-map.jpg";
+import macListVideo from "../assets/adapenyu-mac-list.mp4";
+import macListPoster from "../assets/posters/adapenyu-mac-list.jpg";
+import macExportImage from "../assets/adapenyu-mac-export.png";
 
 export function AdaPenyuCaseStudy() {
   return `
     <article class="bocil-case adapenyu-case">
       <section class="bocil-hero bocil-shell">
         <div class="bocil-hero-media adapenyu-hero-media">
-          <div class="adapenyu-hero-devices">
-            <img class="adapenyu-hero-mac" src="${heroMacImage}" alt="AdaPenyu macOS dashboard showing observed turtles, sightings over time, a map of sighting locations, and recent sightings" />
-            <img class="adapenyu-hero-phone" src="${heroPhoneImage}" alt="AdaPenyu iOS app identifying a sea turtle from a photo" />
+          <div class="adapenyu-hero-stage">
+            <img class="adapenyu-hero-icon" src="${heroIcon}" alt="AdaPenyu app icon" />
+            <div class="ap-screen adapenyu-hero-screen adapenyu-hero-screen--identify" style="aspect-ratio:664 / 1440"><img src="${heroIdentify}" alt="AdaPenyu iOS camera identifying a sea turtle from photos of both sides of its head" /></div>
+            <div class="ap-screen adapenyu-hero-screen adapenyu-hero-screen--matches" style="aspect-ratio:664 / 1440"><img src="${heroMatches}" alt="AdaPenyu iOS possible matches, comparing the new photo with the best match" /></div>
+            <img class="adapenyu-hero-map" src="${heroMap}" alt="AdaPenyu macOS map showing where turtles were observed across Bali on a hexagon grid" />
+            <p class="adapenyu-hero-note adapenyu-hero-note--1"><b>1</b><span>Identify<br />a sea turtle</span></p>
+            <p class="adapenyu-hero-note adapenyu-hero-note--2"><b>2</b><span>Compare potential matches<br />and confirm its identity.</span></p>
+            <p class="adapenyu-hero-note adapenyu-hero-note--3"><b>3</b><span>Explore shared records<br />across locations and time.</span></p>
           </div>
         </div>
         <div class="bocil-overview">
           <div class="adapenyu-title-row">
-            <h1>AdaPenyu <span class="adapenyu-wip">(in progress)</span></h1>
+            <h1>AdaPenyu</h1>
             <a class="adapenyu-status" href="${APP_STORE_URL}" ${external}>Live on the App Store ${arrowUpRight}</a>
           </div>
           <p class="bocil-deck"><span>Connecting rangers and marine scientists through sea</span> <span>turtle reidentification and shared sighting records.</span></p>
@@ -171,22 +186,46 @@ export function AdaPenyuCaseStudy() {
 
       ${AdaPenyuIterations()}
 
-      <section class="bocil-dark bocil-feature adapenyu-soon">
+      <section class="bocil-feature bocil-feature--focus adapenyu-mac-intro">
         <div class="bocil-feature-intro bocil-shell">
-          <h2>Coming soon<br /><span>The macOS side</span></h2>
-          <p>AdaPenyu is still taking shape. The macOS dashboard, where scientists review and export records, and the final product walkthrough are being documented and will land here soon.</p>
+          <h2>AdaPenyu<br /><span>for macOS</span></h2>
+          <p>A research tool for marine scientists to monitor sea turtle activity, explore sighting patterns, review individual records, and export collected data.</p>
         </div>
-        <div class="bocil-shell">
-          <div class="adapenyu-soon-panel" role="img" aria-label="macOS dashboard preview, in progress">
-            <div class="adapenyu-soon-window" aria-hidden="true">
-              <div class="adapenyu-soon-bar"><i></i><i></i><i></i></div>
-              <div class="adapenyu-soon-body">
-                <div class="adapenyu-soon-side"><b></b><b></b><b></b><b></b></div>
-                <div class="adapenyu-soon-main"><b></b><b></b><b></b></div>
-              </div>
-            </div>
-            <span class="adapenyu-soon-chip">macOS preview · in progress</span>
+      </section>
+
+      <section class="bocil-dark brewtime-guided adapenyu-feature adapenyu-feature--mac">
+        <div class="bocil-shell brewtime-guided-grid">
+          <div class="brewtime-guided-copy">
+            <h2>Feature #1<br /><span>Dashboard</span></h2>
+            <p>An overview of sea turtle sightings and conservation activity, bringing key metrics and visual trends together to help scientists monitor incoming records and identify patterns over time.</p>
           </div>
+          <div class="brewtime-timer-panel adapenyu-mac-panel">
+            <video class="adapenyu-mac-video" autoplay muted loop playsinline preload="metadata" poster="${dashboardPoster}" aria-label="AdaPenyu macOS dashboard: observed turtles, confirmed sightings, sightings over time, a map of where turtles were observed, recent resightings, and species observed"><source src="${dashboardVideo}" type="video/mp4" /></video>
+          </div>
+        </div>
+      </section>
+      <section class="bocil-feature bocil-feature--focus adapenyu-mac-maps">
+        <div class="bocil-feature-intro bocil-shell">
+          <h2>Feature #2<br /><span>Maps</span></h2>
+          <p>A spatial overview of recorded sightings, helping scientists explore turtle distribution, identify activity hotspots, and understand patterns across monitoring areas. The map uses both hexagonal grids and individual pins to represent sighting data at different levels of detail.</p>
+        </div>
+        <div class="bocil-feature-media bocil-media-row adapenyu-mac-maps-media">
+          <figure class="adapenyu-mac-maps-side"><img class="adapenyu-mac-maps-pins" src="${macMapImage}" alt="Pin view of the macOS map: a selected turtle's sightings connected by a dashed path, with a Sighting Overview card for Cahaya 301" /></figure>
+          <figure class="adapenyu-mac-maps-main">
+            <video class="adapenyu-mac-video" autoplay muted loop playsinline preload="metadata" poster="${macMapPoster}" aria-label="AdaPenyu macOS map switching to the H3 hexagon grid around Bali, then inspecting a cell's species and encounters"><source src="${macMapVideo}" type="video/mp4" /></video>
+          </figure>
+        </div>
+      </section>
+      <section class="bocil-dark bocil-feature adapenyu-mac-list">
+        <div class="bocil-feature-intro bocil-shell">
+          <h2>Feature #3<br /><span>Sea Turtle List</span></h2>
+          <p>A centralized directory of identified sea turtles, giving scientists access to individual profiles, identification details, and their recorded sighting history.</p>
+        </div>
+        <div class="bocil-feature-media bocil-media-row adapenyu-mac-list-media">
+          <figure class="adapenyu-mac-list-main">
+            <video class="adapenyu-mac-video" data-playback-rate="1.25" autoplay muted loop playsinline preload="metadata" poster="${macListPoster}" aria-label="AdaPenyu macOS sea turtle list: searching and filtering 440 individuals by species, condition, and last seen"><source src="${macListVideo}" type="video/mp4" /></video>
+          </figure>
+          <figure class="adapenyu-mac-list-side"><img class="adapenyu-mac-export" src="${macExportImage}" alt="Export data dialog: scope, data range, fields such as profile and sighting log, and CSV, XLSX, or PDF report format" /></figure>
         </div>
       </section>
     </article>

@@ -17,6 +17,9 @@ html:has(body[data-route="brewtime"]) { background: #232323; }
   -webkit-mask: url("../assets/brewtime-device-mask.svg") center / 100% 100% no-repeat;
   mask: url("../assets/brewtime-device-mask.svg") center / 100% 100% no-repeat;
 }
+/* Work-page variant: one centred screen without the phone frame, rounded top, running off the bottom. */
+.brewtime-cover-screen { position: absolute; left: 50%; translate: -50% 0; top: 13%; width: 34%; aspect-ratio: 1144 / 2496; overflow: hidden; border-radius: 18.5% 18.5% 0 0 / 8.5% 8.5% 0 0; -webkit-mask: url("../assets/cover-screen-mask.svg") center / 100% 100% no-repeat; mask: url("../assets/cover-screen-mask.svg") center / 100% 100% no-repeat; /* rounded just past the recorded screen's own corner, so no bezel shows; a mask because Safari ignores the clip on <video> */ }
+.brewtime-cover-screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .brewtime-cover-recipe { position: absolute; left: 52.5%; top: 0; width: 37%; height: 67%; overflow: hidden; border-radius: 0 0 12px 12px; }
 .brewtime-cover-recipe img { position: absolute; display: block; width: 133.333%; max-width: none; height: auto; left: -12.292%; bottom: -12.4%; }
 .bocil-case.brewtime-case .brewtime-hero-media::before { background: #5e6831; }
@@ -91,16 +94,15 @@ html:has(body[data-route="brewtime"]) { background: #232323; }
 .brewtime-final-showcase::before {
   content: "";
   position: absolute;
-  z-index: 0;
+  z-index: -1;
   inset: 0;
   pointer-events: none;
-  background: url("../assets/textureee.png") center / 2600px auto repeat fixed;
-  opacity: .14;
-  mix-blend-mode: multiply;
+  background: url("../assets/grain-panel.jpg") center / 600px auto repeat fixed;
+  opacity: .5;
+  mix-blend-mode: overlay;
 }
 .brewtime-timer-panel video,
 .brewtime-final-showcase img { position: relative; z-index: 1; }
-.brewtime-guided:not(.brewtime-custom) .brewtime-timer-panel::before { background-size: 2800px auto; opacity: .18; }
 .brewtime-prototype { padding-bottom: clamp(68px, 8vw, 128px); }
 .brewtime-prototype .bocil-image > img { margin-top: -2.19%; }
 .brewtime-final { background: #232323; color: #fff; padding-bottom: clamp(48px, 5vw, 88px); }

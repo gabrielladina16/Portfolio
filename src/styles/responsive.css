@@ -23,6 +23,8 @@
 
 @media (min-width: 681px) and (max-width: 1050px) {
   .project-grid { grid-template-columns: repeat(2, 1fr); }
+  .project-grid > .project-card:last-child:nth-child(3n + 1) { grid-column: auto; }
+  .project-grid > .project-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - 30px) / 2); }
 }
 
 @media (max-width: 680px) {
@@ -32,18 +34,13 @@
     background-position: center top;
   }
   .site-header { top: calc(env(safe-area-inset-top, 0px) + 14px); width: calc(100vw - 28px); min-height: 48px; align-items: flex-start; }
-  .site-header::before,
-  .site-header::after {
+  .site-header > .nav-blur {
     /* Extend the navbar treatment through the iPhone status-bar safe area. */
     top: calc(-14px - env(safe-area-inset-top, 0px));
-    height: calc(170px + env(safe-area-inset-top, 0px));
+    height: calc(128px + env(safe-area-inset-top, 0px));
   }
-  .site-header::after {
-    background-size: 480px auto;
-    background-position: center top;
-    opacity: .3;
-  }
-  .brand-mark { width: 46px; height: 46px; }
+  .nav-grain { height: calc(128px + env(safe-area-inset-top, 0px)); background-size: 480px auto; }
+  .brand-mark { --mark: 46px; width: 46px; height: 46px; }
   .menu-button { display: flex; align-items: center; gap: 13px; padding: 13px 17px; border: 1px solid rgba(127,127,123,.24); border-radius: 999px; background: rgba(127,127,123,.1); box-shadow: 0 8px 25px rgba(17,17,15,.07); backdrop-filter: blur(16px) saturate(105%); -webkit-backdrop-filter: blur(16px) saturate(105%); }
   .main-nav { display: none; position: absolute; top: 56px; right: 0; width: min(280px, calc(100vw - 28px)); padding: 10px; flex-direction: column; align-items: stretch; border: 1px solid rgba(127,127,123,.24); border-radius: 22px; background: rgba(127,127,123,.12); box-shadow: 0 10px 30px rgba(17,17,15,.1); backdrop-filter: blur(18px) saturate(105%); -webkit-backdrop-filter: blur(18px) saturate(105%); }
   .menu-open .main-nav { display: flex; }
@@ -87,6 +84,7 @@
   .section-heading { margin-bottom: 42px; }
   .section-heading h2, .about h2 { font-size: 46px; }
   .project-grid { grid-template-columns: 1fr; gap: 30px; }
+  .project-grid > .project-card:last-child:is(:nth-child(3n + 1), :nth-child(odd)) { grid-column: auto; justify-self: stretch; width: auto; }
   .playground { padding: 0 0 105px; }
   .quest-filters { gap: 4px; margin-bottom: 28px; }
   .quest-filter { padding: 9px 14px; font-size: 13px; }

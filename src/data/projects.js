@@ -3,7 +3,6 @@ const allProjects = [
     id: "adapenyu",
     number: "01",
     title: "AdaPenyu",
-    status: "In progress", // Shows a chip on the cover; remove once the case study is complete.
     summary: "A sea turtle reidentification app connecting rangers and marine scientists through shared sighting records.",
     tags: ["Product Design", "UI/UX", "Research"],
     tone: "ocean",
