@@ -22,6 +22,20 @@
   /* Keep a visible surface when browser/OS transparency effects are disabled. */
   .nav-blur { background: linear-gradient(to bottom, rgba(235,235,233,.6), transparent); }
 }
+/* iOS Safari never draws fixed elements inside the status-bar strip under the clock: it paints that strip itself,
+   in the background-colour of the topmost fixed layer at the edge (so this one must sit above .texture). This band
+   gives it the colour behind the nav (--top-strip, set by interactions.js) and fades into the blur: no hard edge. */
+.ios-top-tint { display: none; }
+@supports (-webkit-touch-callout: none) {
+  .ios-top-tint {
+    display: block; position: fixed; z-index: 1001; top: 0; /* above .texture (1000): Safari only reads the topmost layer */ left: 0; width: 100%; height: calc(env(safe-area-inset-top, 0px) + 6px);
+    pointer-events: none; background-color: var(--top-strip, var(--paper)); transition: background-color .2s ease;
+  }
+  .ios-top-tint::after {
+    content: ""; position: absolute; top: 100%; left: 0; width: 100%; height: 12px;
+    background: linear-gradient(to bottom, var(--top-strip, var(--paper)), transparent);
+  }
+}
 /* Subtle paper texture over the nav band, fading out with the blur. */
 .nav-grain {
   position: fixed; z-index: 101; top: 0; left: 0; width: 100%; height: 140px; pointer-events: none;
@@ -564,3 +578,14 @@ body[data-route="bocil"], body[data-route="typelab"], body[data-route="sustainop
 .project-info > p,
 .about-copy p,
 .experiment p { font-weight: 500; }
+
+/* App icon in a case study header's top-left corner, placed like AdaPenyu's (High Hopes, Bocil). */
+.bocil-hero-media > .case-hero-icon {
+  position: absolute; z-index: 2; left: 2.7%; top: 6.5%; width: 6.5%; height: auto;
+  filter: drop-shadow(0 10px 24px rgba(0,0,0,.25));
+}
+.bocil-hero-media > .case-hero-icon--rounded { border-radius: 22%; }
+/* On phones the screenshot fills the header, so the icon would sit on top of it. */
+@media (max-width: 680px) {
+  .bocil-hero-media > .case-hero-icon { display: none; }
+}

@@ -38,7 +38,8 @@ function renderPage() {
     <main class="page page-${route}">${pages[route]()}</main>
     ${showPencilTrail ? `<canvas class="pencil-trail" aria-hidden="true" data-pencil-trail></canvas>` : ""}
     <div class="texture" aria-hidden="true"></div>
-    <div class="nav-grain" aria-hidden="true"></div>`));
+    <div class="nav-grain" aria-hidden="true"></div>
+    <div class="ios-top-tint" aria-hidden="true"></div>`));
   document.body.dataset.route = route;
   window.scrollTo(0, 0);
   initMediaLoading(document.querySelector("main"));

@@ -9,12 +9,13 @@ import notificationImage from "../assets/bocil-notification.png";
 import calendarVideo from "../assets/bocil-calendar.mp4";
 import focusBlurryImage from "../assets/bocil-focus-blurry.png";
 import timerImage from "../assets/bocil-timer.png";
+import heroIcon from "../assets/bocil-icon.png";
 
 export function BocilCaseStudy() {
   return `
     <article class="bocil-case">
       <section class="bocil-hero bocil-shell">
-        <div class="bocil-hero-media"><div class="bocil-image"><img src="${homepageImage}" alt="Bocil macOS application home screen" /></div></div>
+        <div class="bocil-hero-media"><div class="bocil-image"><img src="${homepageImage}" alt="Bocil macOS application home screen" /></div><img class="case-hero-icon case-hero-icon--rounded" src="${heroIcon}" alt="Bocil app icon" /></div>
         <div class="bocil-overview">
           <h1>Bocil</h1>
           <p class="bocil-deck"><span>An AI-powered desktop companion that helps</span> <span>people stay focused, productive, and accompanied</span> <span>through an interactive physical robot.</span></p>

@@ -54,6 +54,7 @@ import terraingrass5 from "../assets/high-hopes-grass5.png";
 import sceneOne from "../assets/high-hopes-scene-1.webp";
 import sceneTwo from "../assets/high-hopes-scene-2.webp";
 import sceneThree from "../assets/high-hopes-scene-3.webp";
+import heroIcon from "../assets/high-hopes-icon.png";
 import { CaseStudyFooter } from "./CaseStudyFooter.js";
 import { ProjectExplorer } from "./ProjectExplorer.js";
 
@@ -64,7 +65,7 @@ export function HighHopesCaseStudy() {
   return `
     <article class="bocil-case high-hopes-case">
       <section class="bocil-hero bocil-shell">
-        <div class="bocil-hero-media high-hopes-hero"><div class="bocil-image high-hopes-header-image"><img src="${headerLeft}" data-header-head-cycle data-head-left="${headerLeft}" data-head-middle="${headerMiddle}" data-head-right="${headerRight}" alt="High Hopes game home screen with the monkey looking around" /></div></div>
+        <div class="bocil-hero-media high-hopes-hero"><div class="bocil-image high-hopes-header-image"><img src="${headerLeft}" data-header-head-cycle data-head-left="${headerLeft}" data-head-middle="${headerMiddle}" data-head-right="${headerRight}" alt="High Hopes game home screen with the monkey looking around" /></div><img class="case-hero-icon" src="${heroIcon}" alt="High Hopes app icon" /></div>
         <div class="bocil-overview">
           <h1>High Hopes</h1>
           <p class="bocil-deck">A 2D climbing game about a monkey escaping a forest fire.</p>

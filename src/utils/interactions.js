@@ -144,6 +144,18 @@ export function initInteractions(currentRoute = "home") {
       cancelAnimationFrame(questResizeFrame);
       questResizeFrame = requestAnimationFrame(layoutQuestGrid);
     }, { passive: true, signal: headerScrollController.signal });
+    // Safari can report the grid's width before the page has settled; lay out again whenever it changes.
+    if ("ResizeObserver" in window) {
+      let lastGridWidth = questGrid.clientWidth;
+      const gridObserver = new ResizeObserver(() => {
+        if (questGrid.clientWidth === lastGridWidth) return;
+        lastGridWidth = questGrid.clientWidth;
+        cancelAnimationFrame(questResizeFrame);
+        questResizeFrame = requestAnimationFrame(layoutQuestGrid);
+      });
+      gridObserver.observe(questGrid);
+      headerScrollController.signal.addEventListener("abort", () => gridObserver.disconnect());
+    }
 
     const questLightbox = document.querySelector(".quest-lightbox");
     if (questLightbox) {
@@ -497,20 +509,31 @@ export function initInteractions(currentRoute = "home") {
   const mainNav = header.querySelector(".main-nav");
   // Is the page behind the nav dark? Walk up from what's under the nav's centre to the first
   // mostly-opaque background colour and check its luminance.
-  const isDarkBehind = (x, y) => {
+  // The first mostly-opaque background colour behind a point, as [r, g, b], or null for the page itself.
+  const colorBehind = (x, y) => {
     for (const el of document.elementsFromPoint(x, y)) {
-      if (el.closest(".site-header") || el.matches(".texture, .nav-grain")) continue;
+      if (el.closest(".site-header") || el.matches(".texture, .nav-grain, .ios-top-tint")) continue;
       for (let node = el; node && node !== document.documentElement; node = node.parentElement) {
         const match = getComputedStyle(node).backgroundColor.match(/rgba?\(([^)]+)\)/);
         if (!match) continue;
         const [r, g, b, a = 1] = match[1].split(",").map(Number);
-        if (a > .5) return (.2126 * r + .7152 * g + .0722 * b) / 255 < .45;
+        if (a > .5) return [r, g, b];
       }
-      return false;
+      return null;
     }
-    return false;
+    return null;
   };
+  const isDarkBehind = (x, y) => {
+    const rgb = colorBehind(x, y);
+    return Boolean(rgb) && (.2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2]) / 255 < .45;
+  };
+  const topStrip = document.querySelector(".ios-top-tint");
+  const pageColor = getComputedStyle(document.body).backgroundColor;
   const updateNavTone = () => {
+    if (topStrip && getComputedStyle(topStrip).display !== "none") {
+      const rgb = colorBehind(window.innerWidth / 2, topStrip.offsetHeight + 2);
+      topStrip.style.setProperty("--top-strip", rgb ? `rgb(${rgb.join(",")})` : pageColor);
+    }
     const target = mainNav?.offsetParent ? mainNav : menuButton;
     if (!target) return;
     const rect = target.getBoundingClientRect();
